@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-members\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 12:02+0100\n"
+"POT-Creation-Date: 2026-12-04 21:38+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -57,7 +57,7 @@ msgstr "Bitte wähle eine Rolle."
 
 #: src/Admin/MembersPage.php:50 src/Admin/MembersPage.php:51
 #: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:123
-#: src/Plugin.php:165
+#: src/Plugin.php:188
 msgid "Members"
 msgstr "Mitglieder"
 
@@ -75,7 +75,7 @@ msgstr "Mitglied hinzufügen"
 msgid "Profile Fields"
 msgstr "Profilfelder"
 
-#: src/Admin/MembersPage.php:124 src/Ui/MembersView.php:193
+#: src/Admin/MembersPage.php:124 src/Ui/MembersView.php:230
 msgid "You are not allowed to view this profile."
 msgstr "Du darfst dieses Profil nicht ansehen."
 
@@ -106,9 +106,9 @@ msgstr ""
 "Zusätzlich zur WordPress-Rolle, z. B. für einen Administrator, der im "
 "Orchester spielt."
 
-#: src/Admin/ProfileSection.php:112 src/Privacy/PersonalData.php:77
-#: src/Ui/MembersView.php:62 src/Ui/MembersView.php:150
-#: src/Ui/MembersView.php:254
+#: src/Admin/ProfileSection.php:112 src/Privacy/PersonalData.php:79
+#: src/Ui/MembersView.php:67 src/Ui/MembersView.php:188
+#: src/Ui/MembersView.php:465
 msgid "Status"
 msgstr "Status"
 
@@ -128,17 +128,17 @@ msgstr "E-Mails"
 msgid "Send me automatic emails, e.g. when my parts change"
 msgstr "Schick mir automatische E-Mails, z. B. wenn sich meine Stimmen ändern"
 
-#: src/Admin/ProfileSection.php:137 src/Privacy/PersonalData.php:84
-#: src/Privacy/PersonalData.php:166 src/Ui/MembersView.php:201
+#: src/Admin/ProfileSection.php:137 src/Privacy/PersonalData.php:86
+#: src/Privacy/PersonalData.php:187 src/Ui/MembersView.php:238
 #: src/Ui/ProfileShortcode.php:96
 msgid "Birth date"
 msgstr "Geburtsdatum"
 
-#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:152
+#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:180
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:153
+#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:181
 msgid "Inactive"
 msgstr "Inaktiv"
 
@@ -146,12 +146,99 @@ msgstr "Inaktiv"
 msgid "Orchestra status"
 msgstr "Orchesterstatus"
 
+#: src/Deletion/DeletionNotice.php:43
+#, php-format
+msgid ""
+"Orchestra: %d account is waiting for you to confirm or reject its deletion."
+msgid_plural ""
+"Orchestra: %d accounts are waiting for you to confirm or reject their "
+"deletion."
+msgstr[0] "Orchestra: %d Konto wartet darauf, dass du seine Löschung bestätigst oder ablehnst."
+msgstr[1] "Orchestra: %d Konten warten darauf, dass du ihre Löschung bestätigst oder ablehnst."
+
+#: src/Deletion/DeletionNotice.php:49
+msgid "Show requests"
+msgstr "Anfragen anzeigen"
+
+#: src/Deletion/MemberDeletion.php:55
+msgid "Only members can be deleted directly."
+msgstr "Nur Mitglieder können direkt gelöscht werden."
+
+#: src/Deletion/MemberDeletion.php:58 src/Deletion/MemberDeletion.php:163
+msgid "You cannot delete your own account."
+msgstr "Du kannst dein eigenes Konto nicht löschen."
+
+#: src/Deletion/MemberDeletion.php:62
+msgid ""
+"This member has a history in the orchestra. Request the deletion from an "
+"administrator instead."
+msgstr "Dieses Mitglied hat einen Verlauf im Orchester. Beantrage die Löschung stattdessen bei einem Administrator."
+
+#: src/Deletion/MemberDeletion.php:80
+msgid "The deletion of this account has already been requested."
+msgstr "Die Löschung dieses Kontos wurde bereits beantragt."
+
+#: src/Deletion/MemberDeletion.php:100
+msgid ""
+"This account has another role on the website. Delete it under Users, where "
+"you can attribute its content to someone else."
+msgstr "Dieses Konto hat eine weitere Rolle auf der Website. Lösche es unter Benutzer, wo du seine Inhalte jemand anderem zuordnen kannst."
+
+#: src/Deletion/MemberDeletion.php:157
+msgid "Only accounts with an orchestra role can be deleted here."
+msgstr "Hier können nur Konten mit einer Orchesterrolle gelöscht werden."
+
+#: src/Deletion/MemberDeletion.php:160
+msgid "Administrators cannot be deleted here."
+msgstr "Administratoren können hier nicht gelöscht werden."
+
+#: src/Email/DeletionRequestEmail.php:45 src/Email/DeletionRequestEmail.php:93
+msgid "Deletion request"
+msgstr "Löschantrag"
+
+#: src/Email/DeletionRequestEmail.php:47
+msgid ""
+"Sent to the administrators when an organizer requests the deletion of an "
+"account."
+msgstr "Wird an die Administratoren gesendet, wenn ein Organisator die Löschung eines Kontos beantragt."
+
+#: src/Email/DeletionRequestEmail.php:51
+msgid "Deletion of the account of {member} requested"
+msgstr "Löschung des Kontos von {member} beantragt"
+
+#: src/Email/DeletionRequestEmail.php:53
+msgid ""
+"<p>Hello,</p><p>{requester} asks you to delete the account of {member}.</"
+"p><p>Reason: {reason}</p><p>Confirm or reject the request on the member's "
+"page: {link}</p>"
+msgstr "<p>Hallo,</p><p>{requester} bittet dich, das Konto von {member} zu löschen.</p><p>Grund: {reason}</p><p>Bestätige oder lehne den Antrag auf der Seite des Mitglieds ab: {link}</p>"
+
+#: src/Email/DeletionRequestEmail.php:58
+msgid "The name of the account to delete"
+msgstr "Der Name des zu löschenden Kontos"
+
+#: src/Email/DeletionRequestEmail.php:59
+msgid "The name of the organizer who requested it"
+msgstr "Der Name des Organisators, der die Löschung beantragt hat"
+
+#: src/Email/DeletionRequestEmail.php:60
+msgid "The reason given, or \"none\""
+msgstr "Der angegebene Grund oder „keiner“"
+
+#: src/Email/DeletionRequestEmail.php:61
+msgid "The link to the member's page"
+msgstr "Der Link zur Seite des Mitglieds"
+
+#: src/Email/DeletionRequestEmail.php:85
+msgid "none"
+msgstr "keiner"
+
 #: src/Email/MemberEmailGroups.php:95
 msgid "Everyone"
 msgstr "Alle"
 
 #: src/Email/MemberEmailGroups.php:97 src/Ui/MembersShortcode.php:81
-#: src/Ui/MembersShortcode.php:95 src/Ui/MembersView.php:208
+#: src/Ui/MembersShortcode.php:95 src/Ui/MembersView.php:245
 msgid "All members"
 msgstr "Alle Mitglieder"
 
@@ -163,41 +250,50 @@ msgstr "Alle Dirigenten"
 msgid "All organizers"
 msgstr "Alle Organisatoren"
 
-#: src/Plugin.php:166
+#: src/Plugin.php:189
 msgid "Who plays in the orchestra."
 msgstr "Wer im Orchester spielt."
 
-#: src/Plugin.php:172
+#: src/Plugin.php:195
 msgid "My profile"
 msgstr "Mein Profil"
 
-#: src/Plugin.php:173
+#: src/Plugin.php:196
 msgid "Your name, email address, password and orchestra details."
 msgstr ""
 "Dein Name, deine E-Mail-Adresse, dein Passwort und deine Orchesterangaben."
 
-#: src/Plugin.php:185
+#: src/Plugin.php:208
 msgid "Orchestra Members requires Orchestra Core 0.17 or later to be active."
 msgstr "Orchestra Members benötigt ein aktives Orchestra Core ab Version 0.17."
 
-#: src/Privacy/PersonalData.php:43 src/Privacy/PersonalData.php:58
-#: src/Privacy/PersonalData.php:93
+#: src/Privacy/PersonalData.php:45 src/Privacy/PersonalData.php:60
+#: src/Privacy/PersonalData.php:105
 msgid "Orchestra profile"
 msgstr "Orchesterprofil"
 
-#: src/Privacy/PersonalData.php:79
+#: src/Privacy/PersonalData.php:81
 msgid "Automatic emails"
 msgstr "Automatische E-Mails"
 
-#: src/Privacy/PersonalData.php:81 src/Profile/ProfileField.php:155
+#: src/Privacy/PersonalData.php:83 src/Profile/ProfileField.php:155
 msgid "Yes"
 msgstr "Ja"
 
-#: src/Privacy/PersonalData.php:82 src/Profile/ProfileField.php:155
+#: src/Privacy/PersonalData.php:84 src/Profile/ProfileField.php:155
 msgid "No"
 msgstr "Nein"
 
-#: src/Privacy/PersonalData.php:121
+#: src/Privacy/PersonalData.php:94 src/Ui/MembersView.php:184
+#: src/Ui/MembersView.php:309 src/Ui/MembersView.php:446
+msgid "Deletion requested"
+msgstr "Löschung beantragt"
+
+#: src/Privacy/PersonalData.php:98
+msgid "Reason for the deletion"
+msgstr "Grund für die Löschung"
+
+#: src/Privacy/PersonalData.php:134
 msgid ""
 "The inactive status of the orchestra account was kept, so that the account "
 "stays blocked."
@@ -205,7 +301,7 @@ msgstr ""
 "Der inaktive Status des Orchesterkontos wurde beibehalten, damit das Konto "
 "gesperrt bleibt."
 
-#: src/Privacy/PersonalData.php:128
+#: src/Privacy/PersonalData.php:141
 msgid ""
 "The choice not to receive automatic emails was kept, so that the account "
 "still receives none."
@@ -213,7 +309,13 @@ msgstr ""
 "Die Entscheidung, keine automatischen E-Mails zu erhalten, wurde "
 "beibehalten, damit das Konto weiterhin keine erhält."
 
-#: src/Privacy/PersonalData.php:153
+#: src/Privacy/PersonalData.php:149
+msgid ""
+"The request to delete the orchestra account was kept, so that an "
+"administrator can decide on it."
+msgstr "Der Antrag auf Löschung des Orchesterkontos wurde behalten, damit ein Administrator darüber entscheiden kann."
+
+#: src/Privacy/PersonalData.php:174
 msgid ""
 "Accounts for the orchestra pages are created by the administrators, "
 "conductors and organizers with the name and email address of the person, who "
@@ -223,7 +325,7 @@ msgstr ""
 "und Organisatoren mit Name und E-Mail-Adresse der Person angelegt, die dann "
 "eine E-Mail zum Festlegen eines Passworts erhält."
 
-#: src/Privacy/PersonalData.php:159
+#: src/Privacy/PersonalData.php:180
 msgid ""
 "Members see the names of the others. Conductors and organizers see the list "
 "of members; organizers also see their email addresses, roles and whether "
@@ -234,12 +336,12 @@ msgstr ""
 "jemand aktiv ist."
 
 #. translators: %s: list of profile fields, e.g. "Birth date, Financial support, Diet"
-#: src/Privacy/PersonalData.php:172
+#: src/Privacy/PersonalData.php:193
 #, php-format
 msgid "Members can enter the following information in their profile: %s."
 msgstr "Mitglieder können in ihrem Profil folgende Angaben machen: %s."
 
-#: src/Privacy/PersonalData.php:176
+#: src/Privacy/PersonalData.php:197
 msgid ""
 "This is voluntary. Some of it, e.g. dietary restrictions, can reveal health "
 "or religious information; it is only stored with the consent the member "
@@ -250,7 +352,7 @@ msgstr ""
 "mit der Einwilligung gespeichert, die das Mitglied durch die Eingabe gibt "
 "und jederzeit widerrufen kann, indem es sie löscht."
 
-#: src/Privacy/PersonalData.php:182
+#: src/Privacy/PersonalData.php:203
 msgid ""
 "This information is visible only to the member, the organizers and the "
 "administrators."
@@ -258,7 +360,7 @@ msgstr ""
 "Diese Angaben sind nur für das Mitglied, die Organisatoren und die "
 "Administratoren sichtbar."
 
-#: src/Privacy/PersonalData.php:186
+#: src/Privacy/PersonalData.php:207
 msgid ""
 "It is used to plan projects and deleted when a member is set inactive or no "
 "longer has a role in the orchestra."
@@ -266,7 +368,7 @@ msgstr ""
 "Sie werden zur Planung von Projekten verwendet und gelöscht, wenn ein "
 "Mitglied auf inaktiv gesetzt wird oder keine Rolle im Orchester mehr hat."
 
-#: src/Privacy/PersonalData.php:193
+#: src/Privacy/PersonalData.php:214
 msgid ""
 "Members who leave are set inactive instead of deleted. Their name, email "
 "address and the history of their projects are kept, based on the legitimate "
@@ -277,12 +379,12 @@ msgstr ""
 "Grundlage des berechtigten Interesses des Orchesters an seiner Geschichte "
 "erhalten."
 
-#: src/Privacy/PersonalData.php:197
+#: src/Privacy/PersonalData.php:218
 msgid "Inactive members cannot log in and receive no emails."
 msgstr ""
 "Inaktive Mitglieder können sich nicht einloggen und erhalten keine E-Mails."
 
-#: src/Privacy/PersonalData.php:199
+#: src/Privacy/PersonalData.php:220
 msgid ""
 "Former members can ask for their account to be deleted; their history then "
 "no longer shows their name."
@@ -290,14 +392,21 @@ msgstr ""
 "Ehemalige Mitglieder können die Löschung ihres Kontos verlangen; ihre "
 "Geschichte zeigt dann nicht mehr ihren Namen."
 
-#: src/Privacy/PersonalData.php:206
+#: src/Privacy/PersonalData.php:225
+msgid ""
+"Organizers can delete accounts that have no history yet, e.g. accounts added "
+"by mistake. For other accounts they ask the administrators, who see who "
+"asked, when and why, and decide."
+msgstr "Organisatoren können Konten löschen, die noch keinen Verlauf haben, z. B. versehentlich angelegte Konten. Für andere Konten fragen sie die Administratoren, die sehen, wer wann und warum gefragt hat, und entscheiden."
+
+#: src/Privacy/PersonalData.php:232
 msgid ""
 "Members can turn off the emails the website sends by itself in their profile."
 msgstr ""
 "Mitglieder können in ihrem Profil die E-Mails abschalten, die die Website "
 "von selbst sendet."
 
-#: src/Privacy/PersonalData.php:215
+#: src/Privacy/PersonalData.php:241
 msgid "Orchestra Members"
 msgstr "Orchestermitglieder"
 
@@ -348,19 +457,19 @@ msgstr "Ankreuzfeld"
 msgid "Choice list"
 msgstr "Auswahlliste"
 
-#: src/Profile/ProfileFields.php:72
+#: src/Profile/ProfileFields.php:94
 msgid "Financial support"
 msgstr "Finanzielle Unterstützung"
 
-#: src/Profile/ProfileFields.php:74
+#: src/Profile/ProfileFields.php:96
 msgid "I need financial support, e.g. for project fees."
 msgstr "Ich benötige finanzielle Unterstützung, z. B. für Projektbeiträge."
 
-#: src/Profile/ProfileFields.php:78
+#: src/Profile/ProfileFields.php:100
 msgid "Dietary restrictions"
 msgstr "Ernährungseinschränkungen"
 
-#: src/Profile/ProfileFields.php:80
+#: src/Profile/ProfileFields.php:102
 msgid "Allergies, vegetarian, vegan, …"
 msgstr "Allergien, vegetarisch, vegan, …"
 
@@ -425,6 +534,44 @@ msgstr "Administratoren können nicht auf inaktiv gesetzt werden."
 msgid "You cannot change your own status."
 msgstr "Du kannst deinen eigenen Status nicht ändern."
 
+#: src/Ui/DeletionController.php:53
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."
+
+#: src/Ui/DeletionController.php:65
+msgid "You are not allowed to delete accounts."
+msgstr "Du darfst keine Konten löschen."
+
+#: src/Ui/DeletionController.php:76
+msgid "The account could not be deleted."
+msgstr "Das Konto konnte nicht gelöscht werden."
+
+#. translators: %s: name of the deleted member
+#: src/Ui/DeletionController.php:82
+#, php-format
+msgid "The account of %s has been deleted."
+msgstr "Das Konto von %s wurde gelöscht."
+
+#: src/Ui/DeletionController.php:95
+msgid "You are not allowed to request the deletion of accounts."
+msgstr "Du darfst keine Löschung von Konten beantragen."
+
+#: src/Ui/DeletionController.php:105
+msgid "The deletion has been requested. An administrator decides on it."
+msgstr "Die Löschung wurde beantragt. Ein Administrator entscheidet darüber."
+
+#: src/Ui/DeletionController.php:116
+msgid "You are not allowed to change deletion requests."
+msgstr "Du darfst Löschanträge nicht ändern."
+
+#: src/Ui/DeletionController.php:122
+msgid "The deletion request has been rejected."
+msgstr "Der Löschantrag wurde abgelehnt."
+
+#: src/Ui/DeletionController.php:123
+msgid "The deletion request has been withdrawn."
+msgstr "Der Löschantrag wurde zurückgezogen."
+
 #: src/Ui/MembersShortcode.php:43
 msgid "Please log in to see the members."
 msgstr "Bitte logge dich ein, um die Mitglieder zu sehen."
@@ -437,7 +584,7 @@ msgstr "Du darfst die Mitglieder nicht sehen."
 msgid "You are not allowed to add members."
 msgstr "Du darfst keine Mitglieder hinzufügen."
 
-#: src/Ui/MembersShortcode.php:82 src/Ui/MembersView.php:96
+#: src/Ui/MembersShortcode.php:82 src/Ui/MembersView.php:102
 #: src/Ui/NewMemberView.php:55
 msgid "Add member"
 msgstr "Mitglied hinzufügen"
@@ -446,27 +593,27 @@ msgstr "Mitglied hinzufügen"
 msgid "You are not allowed to change the profile fields."
 msgstr "Du darfst die Profilfelder nicht ändern."
 
-#: src/Ui/MembersShortcode.php:96 src/Ui/MembersView.php:99
+#: src/Ui/MembersShortcode.php:96 src/Ui/MembersView.php:105
 msgid "Profile fields"
 msgstr "Profilfelder"
 
-#: src/Ui/MembersView.php:58 src/Ui/MembersView.php:147
+#: src/Ui/MembersView.php:63 src/Ui/MembersView.php:175
 #: src/Ui/ProfileShortcode.php:54
 msgid "Name"
 msgstr "Name"
 
-#: src/Ui/MembersView.php:60 src/Ui/MembersView.php:199
+#: src/Ui/MembersView.php:65 src/Ui/MembersView.php:236
 #: src/Ui/NewMemberView.php:32
 msgid "Email"
 msgstr "E-Mail"
 
-#: src/Ui/MembersView.php:61 src/Ui/MembersView.php:157
-#: src/Ui/MembersView.php:200 src/Ui/NewMemberView.php:45
+#: src/Ui/MembersView.php:66 src/Ui/MembersView.php:194
+#: src/Ui/MembersView.php:237 src/Ui/NewMemberView.php:45
 msgid "Role"
 msgstr "Rolle"
 
 #. translators: %d: number of people in the list
-#: src/Ui/MembersView.php:86
+#: src/Ui/MembersView.php:92
 #, php-format
 msgid "%d person"
 msgid_plural "%d people"
@@ -474,50 +621,124 @@ msgstr[0] "%d Person"
 msgstr[1] "%d Personen"
 
 #. translators: 1: number of people found, 2: number of all people in the list
-#: src/Ui/MembersView.php:89
+#: src/Ui/MembersView.php:95
 #, php-format
 msgid "%1$d of %2$d person"
 msgid_plural "%1$d of %2$d people"
 msgstr[0] "%1$d von %2$d Person"
 msgstr[1] "%1$d von %2$d Personen"
 
-#: src/Ui/MembersView.php:108
+#: src/Ui/MembersView.php:114
 msgid "No members found."
 msgstr "Keine Mitglieder gefunden."
 
-#: src/Ui/MembersView.php:144
+#: src/Ui/MembersView.php:172
 msgid "Search members"
 msgstr "Mitglieder suchen"
 
-#: src/Ui/MembersView.php:146
+#: src/Ui/MembersView.php:174
 msgid "Name or email address"
 msgstr "Name oder E-Mail-Adresse"
 
-#: src/Ui/MembersView.php:151
+#: src/Ui/MembersView.php:179
 msgid "All statuses"
 msgstr "Alle Status"
 
-#: src/Ui/MembersView.php:158
+#: src/Ui/MembersView.php:195
 msgid "All roles"
 msgstr "Alle Rollen"
 
-#: src/Ui/MembersView.php:163
+#: src/Ui/MembersView.php:200
 msgid "Filter"
 msgstr "Filtern"
 
-#: src/Ui/MembersView.php:165
+#: src/Ui/MembersView.php:202
 msgid "Show all"
 msgstr "Alle anzeigen"
 
-#: src/Ui/MembersView.php:216
+#: src/Ui/MembersView.php:253
 msgid "Edit your profile"
 msgstr "Dein Profil bearbeiten"
 
-#: src/Ui/MembersView.php:224
+#: src/Ui/MembersView.php:261
 msgid "Write an email"
 msgstr "E-Mail schreiben"
 
-#: src/Ui/MembersView.php:242
+#: src/Ui/MembersView.php:285
+msgid ""
+"Delete this account permanently? This cannot be undone. Their history in the "
+"orchestra no longer shows their name."
+msgstr "Dieses Konto endgültig löschen? Das kann nicht rückgängig gemacht werden. Der Verlauf im Orchester zeigt dann den Namen nicht mehr."
+
+#: src/Ui/MembersView.php:293
+msgid "Reason:"
+msgstr "Grund:"
+
+#: src/Ui/MembersView.php:304
+msgid "Reject request"
+msgstr "Antrag ablehnen"
+
+#: src/Ui/MembersView.php:306
+msgid "Withdraw request"
+msgstr "Antrag zurückziehen"
+
+#: src/Ui/MembersView.php:318 src/Ui/MembersView.php:333
+#: src/Ui/MembersView.php:364 src/Ui/MembersView.php:413
+msgid "Delete account"
+msgstr "Konto löschen"
+
+#: src/Ui/MembersView.php:320
+msgid ""
+"Deleting is permanent. Their history in the orchestra (decisions, payments, "
+"parts) is kept as \"Former member\"; everything else about them is deleted."
+msgstr "Das Löschen ist endgültig. Der Verlauf im Orchester (Zu- und Absagen, Zahlungen, Stimmen) bleibt als „Ehemaliges Mitglied“ erhalten; alles andere über die Person wird gelöscht."
+
+#: src/Ui/MembersView.php:335
+msgid ""
+"This member has no history in the orchestra yet, e.g. because they were "
+"added by mistake. Their account can be deleted permanently."
+msgstr "Dieses Mitglied hat noch keinen Verlauf im Orchester, z. B. weil es versehentlich angelegt wurde. Sein Konto kann endgültig gelöscht werden."
+
+#: src/Ui/MembersView.php:340
+msgid "Delete this account permanently? This cannot be undone."
+msgstr "Dieses Konto endgültig löschen? Das kann nicht rückgängig gemacht werden."
+
+#: src/Ui/MembersView.php:351
+msgid ""
+"Only an administrator can delete this account. Request the deletion, e.g. "
+"when a former member asks for it; their history is then kept as \"Former "
+"member\"."
+msgstr "Nur ein Administrator kann dieses Konto löschen. Beantrage die Löschung, z. B. wenn ein ehemaliges Mitglied darum bittet; der Verlauf bleibt dann als „Ehemaliges Mitglied“ erhalten."
+
+#: src/Ui/MembersView.php:372
+msgid "Request the deletion of this account from the administrators?"
+msgstr "Die Löschung dieses Kontos bei den Administratoren beantragen?"
+
+#: src/Ui/MembersView.php:379
+msgid "Reason (optional)"
+msgstr "Grund (optional)"
+
+#: src/Ui/MembersView.php:382
+msgid "The administrators see it with the request."
+msgstr "Die Administratoren sehen ihn zusammen mit dem Antrag."
+
+#: src/Ui/MembersView.php:385
+msgid "Request deletion"
+msgstr "Löschung beantragen"
+
+#. translators: %s: date
+#: src/Ui/MembersView.php:399
+#, php-format
+msgid "The deletion of this account was requested on %s."
+msgstr "Die Löschung dieses Kontos wurde am %s beantragt."
+
+#. translators: 1: name of the organizer, 2: date
+#: src/Ui/MembersView.php:402
+#, php-format
+msgid "%1$s requested the deletion of this account on %2$s."
+msgstr "%1$s hat die Löschung dieses Kontos am %2$s beantragt."
+
+#: src/Ui/MembersView.php:453
 msgid ""
 "Set this member inactive? They can no longer log in, and their sensitive "
 "profile data is deleted."
@@ -525,28 +746,28 @@ msgstr ""
 "Dieses Mitglied auf inaktiv setzen? Es kann sich dann nicht mehr anmelden, "
 "und seine sensiblen Profildaten werden gelöscht."
 
-#: src/Ui/MembersView.php:245
+#: src/Ui/MembersView.php:456
 msgid "Reactivate this member? They can log in again."
 msgstr "Dieses Mitglied reaktivieren? Es kann sich dann wieder einloggen."
 
-#: src/Ui/MembersView.php:248
+#: src/Ui/MembersView.php:459
 msgid ""
 "Inactive members cannot log in and receive no emails. Their history is kept."
 msgstr ""
 "Inaktive Mitglieder können sich nicht anmelden und erhalten keine E-Mails. "
 "Ihr Verlauf bleibt erhalten."
 
-#: src/Ui/MembersView.php:251
+#: src/Ui/MembersView.php:462
 msgid "Reactivated members can log in again and respond to open projects."
 msgstr ""
 "Reaktivierte Mitglieder können sich wieder anmelden und auf offene Projekte "
 "antworten."
 
-#: src/Ui/MembersView.php:259
+#: src/Ui/MembersView.php:470
 msgid "Reactivate"
 msgstr "Reaktivieren"
 
-#: src/Ui/MembersView.php:259
+#: src/Ui/MembersView.php:470
 msgid "Set inactive"
 msgstr "Inaktiv setzen"
 

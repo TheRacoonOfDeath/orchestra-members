@@ -12,6 +12,8 @@ use Orchestra\Core\Ui\Pages;
 use Orchestra\Members\Admin\StatusLabel;
 use Orchestra\Email\Plugin as EmailPlugin;
 use Orchestra\Members\Capabilities;
+use Orchestra\Members\Deletion\DeletionRequest;
+use Orchestra\Members\Deletion\MemberDeletion;
 use Orchestra\Members\Email\MemberEmailGroups;
 use Orchestra\Members\Member;
 use Orchestra\Members\MemberDirectory;
@@ -34,6 +36,7 @@ final class MembersView
         private readonly ProfileRepository $profiles,
         private readonly StatusService $status,
         private readonly ProfileFields $fields,
+        private readonly MemberDeletion $deletion,
     ) {
     }
 
@@ -52,7 +55,9 @@ final class MembersView
         $privileged = \current_user_can(Capabilities::PROFILE_READ_OTHERS)
             || \current_user_can(Capabilities::STATUS_EDIT);
         $all = $this->directory->members([], $privileged);
-        $filter = self::filter($privileged);
+        $seesRequests = self::seesDeletionRequests();
+        $requested = $seesRequests ? $this->deletion->pendingUserIds() : [];
+        $filter = self::filter($privileged, $seesRequests, $requested);
         $members = $filter->apply($all);
 
         $headings = [\__('Name', 'orchestra-members')];
@@ -75,7 +80,8 @@ final class MembersView
                     . \esc_attr($member->email) . '" title="' . \esc_attr($member->email) . '">'
                     . \esc_html($member->email) . '</a>';
                 $row[] = '<span class="orchestra-compact-meta">' . \esc_html(self::roleNames($member)) . '</span>';
-                $row[] = self::statusBadge($member->active);
+                $row[] = self::statusBadge($member->active)
+                    . (\in_array($member->id, $requested, true) ? ' ' . self::deletionRequestedBadge() : '');
             }
             $rows[] = $row;
         }
@@ -104,11 +110,23 @@ final class MembersView
                 . '</div></div>';
         }
 
-        return $toolbar . self::filterForm($url(null), $filter, $privileged)
+        return $toolbar . self::filterForm($url(null), $filter, $privileged, $seesRequests)
             . Html::table($headings, $rows, \__('No members found.', 'orchestra-members'), false, true);
     }
 
-    private static function filter(bool $privileged): MemberFilter
+    /**
+     * Organizers and administrators see which deletions were requested.
+     */
+    private static function seesDeletionRequests(): bool
+    {
+        return \current_user_can(Capabilities::MEMBER_DELETE_ANY)
+            || \current_user_can(Capabilities::MEMBER_DELETE_REQUEST);
+    }
+
+    /**
+     * @param list<int> $requested IDs of the members whose deletion was requested
+     */
+    private static function filter(bool $privileged, bool $seesRequests, array $requested): MemberFilter
     {
         $value = static fn (string $key): string => \is_string($_GET[$key] ?? null)
             ? \sanitize_text_field(\wp_unslash($_GET[$key]))
@@ -116,19 +134,29 @@ final class MembersView
         $status = $value(self::STATUS_PARAMETER);
         $role = $value(self::ROLE_PARAMETER);
 
+        $statuses = [MemberFilter::ACTIVE, MemberFilter::INACTIVE];
+        if ($seesRequests) {
+            $statuses[] = MemberFilter::DELETION_REQUESTED;
+        }
+
         return new MemberFilter(
             $value(self::SEARCH_PARAMETER),
-            $privileged && \in_array($status, [MemberFilter::ACTIVE, MemberFilter::INACTIVE], true) ? $status : '',
+            $privileged && \in_array($status, $statuses, true) ? $status : '',
             $privileged && isset(Roles::displayNames()[$role]) ? $role : '',
-            $privileged
+            $privileged,
+            $requested
         );
     }
 
     /**
      * Search for everyone who sees the list; status and role filters for those who see them.
      */
-    private static function filterForm(string $listUrl, MemberFilter $filter, bool $privileged): string
-    {
+    private static function filterForm(
+        string $listUrl,
+        MemberFilter $filter,
+        bool $privileged,
+        bool $seesRequests,
+    ): string {
         $base = \remove_query_arg([self::SEARCH_PARAMETER, self::STATUS_PARAMETER, self::ROLE_PARAMETER], $listUrl);
         // The page's own query, e.g. ?page_id=5 or ?page=orchestra-members, survives the GET form.
         $hidden = '';
@@ -147,11 +175,20 @@ final class MembersView
                 : \__('Name', 'orchestra-members'))
             . '" style="width:auto;min-width:14rem">';
         if ($privileged) {
-            $html .= self::select(self::STATUS_PARAMETER, \__('Status', 'orchestra-members'), [
+            $statuses = [
                 '' => \__('All statuses', 'orchestra-members'),
                 MemberFilter::ACTIVE => \__('Active', 'orchestra-members'),
                 MemberFilter::INACTIVE => \__('Inactive', 'orchestra-members'),
-            ], $filter->status);
+            ];
+            if ($seesRequests) {
+                $statuses[MemberFilter::DELETION_REQUESTED] = \__('Deletion requested', 'orchestra-members');
+            }
+            $html .= self::select(
+                self::STATUS_PARAMETER,
+                \__('Status', 'orchestra-members'),
+                $statuses,
+                $filter->status
+            );
             $html .= self::select(
                 self::ROLE_PARAMETER,
                 \__('Role', 'orchestra-members'),
@@ -232,7 +269,181 @@ final class MembersView
             $html .= $this->statusForm($memberId, $profile->active);
         }
 
-        return $html;
+        return $html . $this->deletionCard($memberId, $url(null));
+    }
+
+    /**
+     * Deleting the account, or requesting, withdrawing, confirming or rejecting its deletion.
+     */
+    private function deletionCard(int $memberId, string $listUrl): string
+    {
+        $actorId = \get_current_user_id();
+        $mayDecide = \current_user_can(Capabilities::MEMBER_DELETE_ANY);
+        $mayRequest = \current_user_can(Capabilities::MEMBER_DELETE_REQUEST);
+        $request = $this->deletion->find($memberId);
+        $deleteConfirm = \__(
+            'Delete this account permanently? This cannot be undone. Their history in the orchestra no longer'
+                . ' shows their name.',
+            'orchestra-members'
+        );
+
+        if ($request !== null && ($mayDecide || $mayRequest)) {
+            $content = '<p>' . \esc_html(self::requestSummary($request)) . '</p>';
+            if ($request->reason !== '') {
+                $content .= '<p><strong>' . \esc_html__('Reason:', 'orchestra-members') . '</strong> '
+                    . \esc_html($request->reason) . '</p>';
+            }
+            $actions = '';
+            if ($mayDecide) {
+                $refusal = $this->deletion->confirmRefusal($actorId, $memberId);
+                if ($refusal === null) {
+                    $actions .= $this->deleteButton($memberId, $listUrl, $deleteConfirm);
+                } else {
+                    $content .= '<p class="orchestra-muted">' . \esc_html($refusal) . '</p>';
+                }
+                $actions .= self::cancelButton($memberId, \__('Reject request', 'orchestra-members'));
+            } else {
+                $actions .= self::cancelButton($memberId, \__('Withdraw request', 'orchestra-members'));
+            }
+
+            return self::card(\__('Deletion requested', 'orchestra-members'), $content, $actions);
+        }
+
+        if ($mayDecide) {
+            if ($this->deletion->confirmRefusal($actorId, $memberId) !== null) {
+                return '';
+            }
+
+            return self::card(
+                \__('Delete account', 'orchestra-members'),
+                '<p class="orchestra-muted">' . \esc_html__(
+                    'Deleting is permanent. Their history in the orchestra (decisions, payments, parts) is kept as'
+                        . ' "Former member"; everything else about them is deleted.',
+                    'orchestra-members'
+                ) . '</p>',
+                $this->deleteButton($memberId, $listUrl, $deleteConfirm)
+            );
+        }
+
+        if (
+            \current_user_can(Capabilities::MEMBER_DELETE)
+            && $this->deletion->directRefusal($actorId, $memberId) === null
+        ) {
+            return self::card(
+                \__('Delete account', 'orchestra-members'),
+                '<p class="orchestra-muted">' . \esc_html__(
+                    'This member has no history in the orchestra yet, e.g. because they were added by mistake. Their'
+                        . ' account can be deleted permanently.',
+                    'orchestra-members'
+                ) . '</p>',
+                $this->deleteButton($memberId, $listUrl, \__(
+                    'Delete this account permanently? This cannot be undone.',
+                    'orchestra-members'
+                ))
+            );
+        }
+
+        if (!$mayRequest || $this->deletion->requestRefusal($actorId, $memberId) !== null) {
+            return '';
+        }
+
+        $content = '<p class="orchestra-muted">' . \esc_html__(
+            'Only an administrator can delete this account. Request the deletion, e.g. when a former member asks for'
+                . ' it; their history is then kept as "Former member".',
+            'orchestra-members'
+        ) . '</p>';
+        $blockers = $this->deletion->blockers($memberId);
+        if ($blockers !== []) {
+            $content .= '<ul>' . \implode('', \array_map(
+                static fn (string $blocker): string => '<li>' . \esc_html($blocker) . '</li>',
+                $blockers
+            )) . '</ul>';
+        }
+
+        return '<div class="orchestra-card"><h3 class="orchestra-card__title">'
+            . \esc_html__('Delete account', 'orchestra-members') . '</h3>' . $content
+            . Form::open(
+                DeletionController::ACTION,
+                DeletionController::nonceAction(DeletionController::OP_REQUEST, $memberId),
+                ['op' => DeletionController::OP_REQUEST, 'member' => $memberId],
+                [
+                    'class' => 'orchestra-form',
+                    'data-orchestra-confirm' => \__(
+                        'Request the deletion of this account from the administrators?',
+                        'orchestra-members'
+                    ),
+                ]
+            )
+            . Html::field(
+                'orchestra-members-deletion-reason',
+                \__('Reason (optional)', 'orchestra-members'),
+                '<input type="text" id="orchestra-members-deletion-reason" name="' . DeletionController::FIELD_REASON
+                    . '" maxlength="' . DeletionRequest::REASON_MAX_LENGTH . '" autocomplete="off">',
+                \__('The administrators see it with the request.', 'orchestra-members')
+            )
+            . '<div class="orchestra-actions">'
+            . Form::submit(\__('Request deletion', 'orchestra-members'), 'danger') . '</div></form></div>';
+    }
+
+    private static function requestSummary(DeletionRequest $request): string
+    {
+        $requester = $request->requestedBy > 0 ? \get_userdata($request->requestedBy) : false;
+        $timestamp = \strtotime($request->requestedAt . ' UTC');
+        $format = \get_option('date_format');
+        $date = $timestamp === false
+            ? $request->requestedAt
+            : (string) \wp_date(\is_string($format) && $format !== '' ? $format : 'Y-m-d', $timestamp);
+
+        return $requester === false
+            /* translators: %s: date */
+            ? \sprintf(\__('The deletion of this account was requested on %s.', 'orchestra-members'), $date)
+            : \sprintf(
+                /* translators: 1: name of the organizer, 2: date */
+                \__('%1$s requested the deletion of this account on %2$s.', 'orchestra-members'),
+                $requester->display_name,
+                $date
+            );
+    }
+
+    private function deleteButton(int $memberId, string $listUrl, string $confirm): string
+    {
+        return Form::button(
+            DeletionController::ACTION,
+            DeletionController::nonceAction(DeletionController::OP_DELETE, $memberId),
+            \__('Delete account', 'orchestra-members'),
+            [
+                'op' => DeletionController::OP_DELETE,
+                'member' => $memberId,
+                DeletionController::FIELD_LIST_URL => $listUrl,
+            ],
+            $confirm,
+            'danger'
+        );
+    }
+
+    private static function cancelButton(int $memberId, string $label): string
+    {
+        return Form::button(
+            DeletionController::ACTION,
+            DeletionController::nonceAction(DeletionController::OP_CANCEL, $memberId),
+            $label,
+            ['op' => DeletionController::OP_CANCEL, 'member' => $memberId]
+        );
+    }
+
+    /**
+     * @param string $content HTML, already escaped
+     * @param string $actions HTML, already escaped
+     */
+    private static function card(string $title, string $content, string $actions): string
+    {
+        return '<div class="orchestra-card"><h3 class="orchestra-card__title">' . \esc_html($title) . '</h3>'
+            . $content . '<div class="orchestra-actions">' . $actions . '</div></div>';
+    }
+
+    public static function deletionRequestedBadge(): string
+    {
+        return Html::badge(\__('Deletion requested', 'orchestra-members'), 'danger');
     }
 
     private function statusForm(int $memberId, bool $active): string

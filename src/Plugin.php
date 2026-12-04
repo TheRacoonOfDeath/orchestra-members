@@ -16,6 +16,10 @@ use Orchestra\Members\Account\RoleRemovalCleanup;
 use Orchestra\Members\Admin\MembersPage;
 use Orchestra\Members\Admin\ProfileSection;
 use Orchestra\Members\Admin\UserListColumn;
+use Orchestra\Members\Deletion\DeletionNotice;
+use Orchestra\Members\Deletion\DeletionRequestRepository;
+use Orchestra\Members\Deletion\MemberDeletion;
+use Orchestra\Members\Email\DeletionRequestEmail;
 use Orchestra\Members\Email\MemberEmailGroups;
 use Orchestra\Members\Privacy\PersonalData;
 use Orchestra\Members\Profile\ProfileFields;
@@ -24,6 +28,7 @@ use Orchestra\Members\Status\LoginBlocker;
 use Orchestra\Members\Status\StatusService;
 use Orchestra\Members\Ui\MembersShortcode;
 use Orchestra\Members\Ui\MembersView;
+use Orchestra\Members\Ui\DeletionController;
 use Orchestra\Members\Ui\NewMemberController;
 use Orchestra\Members\Ui\NewMemberView;
 use Orchestra\Members\Ui\ProfileController;
@@ -123,18 +128,26 @@ final class Plugin
         \add_action('orchestra_core_register_capabilities', [Capabilities::class, 'register']);
         \add_action('init', [$this, 'keepEarlierProfileFields']);
         \add_action('user_register', [$this, 'announceNewMember']);
-        (new PersonalData($this->profiles, $this->fields))->register();
+        $requests = new DeletionRequestRepository();
+        $deletion = new MemberDeletion($requests);
+        (new PersonalData($this->profiles, $this->fields, $requests))->register();
         (new RoleRemovalCleanup($this->profiles))->register();
+        \add_action('deleted_user', [$requests, 'forgetRequester']);
         // orchestra-email is optional.
         if (\class_exists(EmailPlugin::class) && EmailPlugin::running()) {
             (new MemberEmailGroups($this->directory, $this->profiles))->register();
+            // Automatic emails exist since orchestra-email 0.10.
+            if (MemberEmailGroups::automaticAvailable()) {
+                (new DeletionRequestEmail(EmailPlugin::instance()->email(), $requests))->register();
+            }
         }
 
-        $view = new MembersView($this->directory, $this->profiles, $this->status, $this->fields);
+        $view = new MembersView($this->directory, $this->profiles, $this->status, $this->fields, $deletion);
         $fieldsView = new ProfileFieldsView($this->fields);
         $newView = new NewMemberView();
         (new NewMemberController(new MemberCreator()))->register();
         (new StatusController($this->status))->register();
+        (new DeletionController($deletion))->register();
         (new ProfileController($this->profiles, $this->fields))->register();
         (new ProfileFieldsController($this->fields, $this->profiles))->register();
         (new MembersShortcode($view, $fieldsView, $newView))->register();
@@ -145,6 +158,7 @@ final class Plugin
             (new MembersPage($view, $fieldsView, $newView))->register();
             (new ProfileSection($this->profiles, $this->fields))->register();
             (new UserListColumn($this->profiles))->register();
+            (new DeletionNotice($requests))->register();
         }
     }
 

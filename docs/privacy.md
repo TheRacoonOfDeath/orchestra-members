@@ -33,7 +33,7 @@ orchestra needs.
   (orchestra-projects), with the birth date and the age at the start of the project. Such files leave the site; delete them when they are no longer needed.
 - **Settings → Privacy** offers a suggested text for the privacy policy: who creates accounts, who
   sees what, the current profile fields as voluntary data with consent, why inactive members are
-  kept, and the automatic-email opt-out.
+  kept, who deletes accounts, and the automatic-email opt-out.
 
 ## New accounts
 
@@ -45,6 +45,21 @@ enter more, the link to their profile and the link to the privacy policy.
 Keeping inactive members (name and email in the WordPress user, history in orchestra-projects)
 needs a legal basis such as the orchestra's legitimate interest in its history. State it in the
 privacy policy and delete or anonymize the account when a former member asks for erasure.
+
+## Deletion requests
+
+Since 0.24, organizers request the deletion of accounts with history, and administrators decide
+(see [architecture.md](architecture.md#deleting-accounts)). A request stores who asked, when and an
+optional reason as user meta of the account. Only organizers and administrators see it.
+
+- It is part of the personal data export of the account.
+- The eraser keeps it and reports it as retained, so that an administrator can still decide.
+- It is deleted when an organizer withdraws it, an administrator rejects it, the account is
+  deleted, or the plugin is uninstalled. When the requester's account is deleted, the request stays
+  without them.
+- The email to the administrators contains the names and the reason; orchestra-email keeps its text
+  only until it has been sent.
+- The reason is shown to administrators. It should say why (e.g. "asked for erasure"), not more.
 
 ## Automatic emails
 
@@ -72,6 +87,10 @@ later), so its log keeps a reference instead of the member's name.
 
 - The status form posts to `admin-post.php` with a nonce per member and requires
   `orchestra_members_status_edit`.
+- Deleting, requesting, withdrawing and rejecting post to `admin-post.php`
+  (`orchestra_members_delete`) with a nonce per member and action. Deleting requires
+  `orchestra_members_member_delete_any`, or `orchestra_members_member_delete` and an account
+  without history; the rules are checked again on the server, not only by hiding the buttons.
 - The profile fields have their own nonce in addition to WordPress's, and require the meta
   capability `orchestra_members_profile_edit` for the edited user.
 - The profile fields form posts to `admin-post.php` with a nonce and requires

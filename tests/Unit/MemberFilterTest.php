@@ -30,6 +30,13 @@ final class MemberFilterTest extends TestCase
         $this->assertTrue((new MemberFilter())->isEmpty());
     }
 
+    public function testFiltersByDeletionRequest(): void
+    {
+        $filter = new MemberFilter(status: MemberFilter::DELETION_REQUESTED, deletionRequested: [3, 2]);
+
+        $this->assertSame([2, 3], self::ids($filter->apply(self::members())));
+    }
+
     /**
      * @return list<Member>
      */

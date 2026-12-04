@@ -33,12 +33,15 @@ final class CapabilitiesTest extends TestCase
             Capabilities::EMAIL_MEMBER,
             Capabilities::EMAIL_SEND,
             Capabilities::MEMBER_CREATE,
+            Capabilities::MEMBER_DELETE,
+            Capabilities::MEMBER_DELETE_REQUEST,
             Capabilities::PROFILE_EDIT_OWN,
             Capabilities::PROFILE_READ_OTHERS,
             Capabilities::PROFILE_READ_OWN,
             Capabilities::STATUS_EDIT,
         ], $byRole[Roles::ORGANIZER]);
         $this->assertContains(Capabilities::PROFILE_EDIT_OTHERS, $byRole[Roles::ADMINISTRATOR]);
+        $this->assertContains(Capabilities::MEMBER_DELETE_ANY, $byRole[Roles::ADMINISTRATOR]);
     }
 
     public function testProfileCapabilitiesDependOnOwnership(): void

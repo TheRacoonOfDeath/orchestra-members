@@ -17,7 +17,7 @@ use Orchestra\Members\Capabilities;
 final class MembersShortcode
 {
     public const TAG = 'orchestra_members';
-    private const PARAMETER = 'orchestra_member';
+    public const PARAMETER = 'orchestra_member';
     private const VIEW_PARAMETER = 'orchestra_members_view';
     private const VIEW_FIELDS = 'fields';
     private const VIEW_NEW = 'new';

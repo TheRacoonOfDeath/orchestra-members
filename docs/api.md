@@ -62,3 +62,22 @@ project is open:
 ```php
 add_action('orchestra_members_member_activated', function (int $userId): void { … });
 ```
+
+## Deleting accounts
+
+Since 0.24, organizers delete members without history directly (see
+[architecture.md](architecture.md#deleting-accounts)). Plugins that keep history about a person
+say so through a filter, like the blockers of orchestra-library (orchestra-core's
+`docs/persistence.md`):
+
+| Filter | Arguments | Returns |
+|--------|-----------|---------|
+| `orchestra_members_member_delete_blockers` | `list<string> $blockers, int $userId` | One message per reason that the user has history, e.g. `Has responded to the project "Spring Concert".` |
+
+An account with blockers can only be deleted by an administrator, usually after an organizer
+requested it. What counts as history is up to each plugin; data that is not history (e.g. pending
+participation records) should not block. Clean up on `deleted_user` either way.
+
+| Action | Arguments | Fired |
+|--------|-----------|-------|
+| `orchestra_members_deletion_requested` | `int $userId, int $requesterId` | After an organizer requested the deletion of the account |

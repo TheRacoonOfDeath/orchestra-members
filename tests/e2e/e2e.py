@@ -713,6 +713,85 @@ forged = profile_form(admin, edit_sub)
 admin.submit(forged, {"orchestra_members_role": "administrator"})
 check(roles("sub") == ["editor"], "only Orchestra roles can be chosen in the Orchestra section")
 
+# --- Deleting accounts and deletion requests ------------------------------------------------
+def create_user(login, display_name, role="orchestra_member"):
+    return int(wp("user", "create", login, f"{login}@example.com", f"--role={role}",
+                  f"--display_name={display_name}", "--user_pass=pass", "--porcelain"))
+
+
+def exists(uid):
+    return wp_eval(f"echo get_userdata({uid}) ? 'yes' : 'no';") == "yes"
+
+
+def deletion_form(session, uid, op):
+    return find_form(session.get(member_url(uid))[1], action="orchestra_members_delete", op=op)
+
+
+typo, lena, carla = create_user("typo", "Typo Tom"), create_user("lena", "Lena"), create_user(
+    "carla", "Carla", "orchestra_conductor")
+wp("option", "update", "e2e_history", json.dumps([lena]), "--format=json")
+
+_, page = conductor.get(member_url(typo))
+check("orchestra_members_delete" not in page, "conductors cannot delete accounts")
+form = deletion_form(organizer, typo, "delete")
+check(form is not None and deletion_form(organizer, typo, "request") is None,
+      "organizers delete members without history directly")
+status, _ = member.submit(form)
+check(status == 403 and exists(typo), "members cannot delete accounts")
+organizer.submit(form, {"_wpnonce": "invalid"})
+check(exists(typo), "deleting needs a valid nonce")
+status, final, page = organizer.request(html.unescape(form["action"]), data=form["fields"])
+check(not exists(typo) and "The account of Typo Tom has been deleted." in text(page)
+      and "orchestra_member=" not in final, f"organizers delete an account and return to the list: {final}")
+
+check(deletion_form(organizer, lena, "delete") is None, "members with history cannot be deleted directly")
+check(deletion_form(organizer, carla, "delete") is None, "only members can be deleted directly")
+_, page = organizer.get(member_url(lena))
+check("Has e2e history." in page and "Request deletion" in page, "organizers see why and request the deletion")
+check(deletion_form(organizer, admin_id, "request") is None, "the deletion of administrators cannot be requested")
+check(deletion_form(organizer, organizer_id, "request") is None, "organizers cannot request their own deletion")
+
+wp("option", "delete", "e2e_mails")
+_, page = organizer.submit(deletion_form(organizer, lena, "request"), {"reason": 'Moved away, "asked" for erasure'})
+check("The deletion has been requested" in text(page) and exists(lena), "organizers request a deletion")
+request = json.loads(meta(lena, "orchestra_members_deletion_request") or "{}")
+check(request.get("requested_by") == organizer_id and request.get("reason") == 'Moved away, "asked" for erasure',
+      f"the request is stored with the requester and the reason: {request}")
+sent = [m for m in mails() if m["to"] == "admin@example.com"]
+check(len(sent) == 1 and "Lena" in sent[0]["subject"] and "Olga" in sent[0]["message"]
+      and "erasure" in sent[0]["message"] and f"orchestra_member={lena}" in html.unescape(sent[0]["message"]),
+      "the administrators receive an email with a link to the member")
+check(not any(m["to"] == "organizer@example.com" for m in mails()), "only administrators receive the email")
+_, page = organizer.get(member_url(lena))
+check("Withdraw request" in page and "Request deletion" not in page and "erasure" in page,
+      "organizers see the open request and can withdraw it")
+_, page = organizer.get(MEMBERS)
+check("Deletion requested" in page, "the member list marks requested deletions")
+_, page = organizer.get(MEMBERS + "&orchestra_members_status=deletion_requested")
+check("Lena" in page and "Olga" not in page, "organizers filter by requested deletions")
+_, page = admin.get("/wp-admin/")
+check("1 account is waiting for you" in page, "administrators see a notice in wp-admin")
+_, page = organizer.get("/wp-admin/admin.php?page=orchestra-members")
+check("is waiting for you" not in page, "organizers do not see the notice")
+
+_, page = admin.get(member_url(lena))
+check("Reject request" in page and deletion_form(admin, lena, "delete") is not None,
+      "administrators confirm or reject the request")
+admin.submit(deletion_form(admin, lena, "cancel"))
+check(exists(lena) and meta(lena, "orchestra_members_deletion_request") == "", "administrators reject a request")
+organizer.submit(deletion_form(organizer, carla, "request"))
+_, page = admin.submit(deletion_form(admin, carla, "delete"))
+check(not exists(carla) and "The account of Carla has been deleted." in text(page),
+      "administrators confirm the deletion of a conductor")
+check(deletion_form(admin, lena, "delete") is not None, "administrators delete accounts without a request")
+
+wp("user", "add-role", "sub", "orchestra_member")
+organizer.submit(deletion_form(organizer, sub_id, "request"))
+_, page = admin.get(member_url(sub_id))
+check("another role on the website" in page and deletion_form(admin, sub_id, "delete") is None,
+      "accounts with another role are deleted under Users")
+# The request stays open for the uninstall check.
+
 # --- Uninstall ------------------------------------------------------------------------------
 _, page = organizer.get(member_url(member2_id))
 organizer.submit(find_form(page, action="orchestra_members_set_status"))

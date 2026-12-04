@@ -29,6 +29,9 @@ final class WordPress
     /** @var array<string, mixed> */
     public static array $options = [];
 
+    /** @var array<string, list<callable>> hook name => callbacks */
+    public static array $filters = [];
+
     public static function reset(): void
     {
         self::$users = [];
@@ -37,6 +40,7 @@ final class WordPress
         self::$destroyedSessions = [];
         self::$userCapabilities = [];
         self::$options = [];
+        self::$filters = [];
     }
 
     /**

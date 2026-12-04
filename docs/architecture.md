@@ -14,6 +14,7 @@ Everything is stored as user meta. There are no custom tables.
 | `orchestra_members_{field ID}` | see below | The value of a profile field; present only if not empty or an unticked checkbox. Sensitive. |
 | `orchestra_members_birth_date` | `Y-m-d` | The birth date (since 0.22); present only if entered. Sensitive. |
 | `orchestra_members_no_automatic_emails` | `1` | Present only while the member turned automatic emails off. Not sensitive; kept when the member is set inactive. |
+| `orchestra_members_deletion_request` | JSON `{requested_by, requested_at, reason}` | Present only while the deletion of the account is requested (since 0.24). `requested_at` is UTC, `requested_by` 0 once the requester's account is deleted. |
 
 The option `orchestra_members_profile_fields` holds the profile fields, in display order. Each has a
 stable ID (derived from the label when it is created), a label, a type, a hint and, for choice
@@ -112,6 +113,11 @@ role (`orchestra_members_role`), see `MemberFilter`.
 | `Admin\UserListColumn` | The status column in **Users → All Users** |
 | `Privacy\PersonalData` | Exporter, eraser and privacy policy text |
 | `Email\MemberEmailGroups` | The global email groups and the exclusion of inactive members |
+| `Deletion\MemberDeletion` | Deleting accounts and deletion requests, and who may delete or request what |
+| `Deletion\DeletionRequestRepository`, `Deletion\DeletionRequest` | The open deletion requests (user meta) |
+| `Deletion\DeletionNotice` | The notice about open requests in wp-admin, for administrators |
+| `Ui\DeletionController` | Handles deleting, requesting, withdrawing and rejecting |
+| `Email\DeletionRequestEmail` | The automatic email to the administrators about a new request |
 
 ## Capabilities
 
@@ -126,10 +132,13 @@ See the catalogue in orchestra-core's `docs/capabilities.md`.
 | `orchestra_members_member_create` | | ✓ | ✓ |
 | `orchestra_members_email_send` | | ✓ | ✓ |
 | `orchestra_members_email_member` | | | ✓ |
+| `orchestra_members_member_delete` | | | ✓ |
+| `orchestra_members_member_delete_request` | | | ✓ |
+| `orchestra_members_member_delete_any` | | | |
 | `orchestra_members_fields_manage` | | | |
 
-Administrators have every capability. Editing other members' profiles (`user-edit.php`) and
-choosing the profile fields are reserved for them.
+Administrators have every capability. Editing other members' profiles (`user-edit.php`),
+choosing the profile fields and confirming deletions are reserved for them.
 
 ## Status rules
 
@@ -139,6 +148,33 @@ choosing the profile fields are reserved for them.
 - Setting a member inactive deletes the sensitive profile data, ends all their sessions and fires
   `orchestra_members_member_deactivated`. Reactivating fires `orchestra_members_member_activated`.
 - The profile of an inactive member cannot be filled in.
+
+## Deleting accounts
+
+Since 0.24. Only administrators deleted accounts before (Users). Organizers create members, so
+they also fix their mistakes, but they cannot delete history (`Deletion\MemberDeletion`):
+
+- **Directly** (`orchestra_members_member_delete`, organizers): accounts whose only role is
+  Orchestra Member and that have no history. A member's page then has a "Delete account" card.
+  History is asked through the filter `orchestra_members_member_delete_blockers` (see
+  [api.md](api.md)); orchestra-projects 0.47 adds answered participation, payments and
+  assignments, but not pending records, which every active member gets when a project opens.
+  Librarians, conductors, organizers and accounts with another role on the site (e.g. an editor,
+  whose posts would be deleted) are never deleted directly.
+- **Request** (`orchestra_members_member_delete_request`, organizers): for every other account with
+  an Orchestra role, except administrators and themselves, with an optional reason (plain text,
+  ≤ 500 characters). The request changes nothing else; setting the member inactive is a separate
+  step. Administrators are told by an automatic email (below) and a notice in wp-admin; the member
+  list marks the account "Deletion requested" and has that status filter. Organizers withdraw the
+  request.
+- **Confirm or reject** (`orchestra_members_member_delete_any`, administrators): on the member's
+  page. Administrators can also delete an account without a request there. Accounts that have
+  another role on the site are deleted under Users instead, where their content can be given to
+  someone else; administrators are never deleted here.
+- Nobody deletes their own account here.
+- Deleting calls `wp_delete_user()` without giving the content to anyone: every plugin anonymizes
+  or deletes its data on `deleted_user` (see orchestra-core's `docs/gdpr.md`). Afterwards the
+  form returns to the member list.
 
 ## Email groups
 
@@ -169,3 +205,9 @@ receive no automatic email from any plugin: `orchestra_email_automatic_recipient
 also from emails already queued. Emails written by conductors and organizers still reach them. The
 form sends a hidden marker with the checkbox, so that saving a form without it (e.g. while
 orchestra-email is off) does not turn the emails off.
+
+Since 0.24, orchestra-members registers the automatic email **Deletion request**
+(`orchestra_members_deletion_requested`): sent to every administrator when an organizer requests a
+deletion, with the organizer as the reply address. Its placeholders are `{member}`, `{requester}`,
+`{reason}` and `{link}` (the member's page). Only administrators change its text
+(`orchestra_members_member_delete_any`). The log shows it as "Deletion request", without names.

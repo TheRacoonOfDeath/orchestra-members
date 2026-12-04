@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Orchestra\Members\Privacy;
 
 use Orchestra\Members\Admin\StatusLabel;
+use Orchestra\Members\Deletion\DeletionRequestRepository;
 use Orchestra\Members\Profile\BirthDate;
 use Orchestra\Members\Profile\ProfileField;
 use Orchestra\Members\Profile\ProfileFields;
@@ -22,6 +23,7 @@ final class PersonalData
     public function __construct(
         private readonly ProfileRepository $profiles,
         private readonly ProfileFields $fields,
+        private readonly DeletionRequestRepository $requests = new DeletionRequestRepository(),
     ) {
     }
 
@@ -86,6 +88,16 @@ final class PersonalData
         foreach ($this->fields->all() as $field) {
             $data[] = ['name' => $field->label, 'value' => $field->display($profile->value($field->id))];
         }
+        $request = $this->requests->find($profile->userId);
+        if ($request !== null) {
+            $data[] = [
+                'name' => \__('Deletion requested', 'orchestra-members'),
+                'value' => $request->requestedAt . ' UTC',
+            ];
+            if ($request->reason !== '') {
+                $data[] = ['name' => \__('Reason for the deletion', 'orchestra-members'), 'value' => $request->reason];
+            }
+        }
 
         return [
             'data' => [[
@@ -100,7 +112,8 @@ final class PersonalData
 
     /**
      * Deletes the sensitive data. The inactive status is kept, so an erased inactive account
-     * stays blocked.
+     * stays blocked, and so is an open deletion request, which an administrator still has to
+     * decide on.
      *
      * @return array{items_removed: bool, items_retained: bool, messages: list<string>, done: bool}
      */
@@ -130,9 +143,17 @@ final class PersonalData
             );
         }
 
+        $requested = $this->requests->find($profile->userId) !== null;
+        if ($requested) {
+            $messages[] = \__(
+                'The request to delete the orchestra account was kept, so that an administrator can decide on it.',
+                'orchestra-members'
+            );
+        }
+
         return [
             'items_removed' => $hadData,
-            'items_retained' => !$profile->active || $optedOut,
+            'items_retained' => !$profile->active || $optedOut || $requested,
             'messages' => $messages,
             'done' => true,
         ];
@@ -198,6 +219,11 @@ final class PersonalData
             \__(
                 'Former members can ask for their account to be deleted; their history then no longer shows their'
                     . ' name.',
+                'orchestra-members'
+            ),
+            \__(
+                'Organizers can delete accounts that have no history yet, e.g. accounts added by mistake. For'
+                    . ' other accounts they ask the administrators, who see who asked, when and why, and decide.',
                 'orchestra-members'
             ),
         ];

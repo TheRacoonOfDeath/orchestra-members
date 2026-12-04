@@ -35,6 +35,15 @@ final class Capabilities
     /** Add WordPress users to the orchestra. Only administrators choose a role other than Member. */
     public const MEMBER_CREATE = 'orchestra_members_member_create';
 
+    /** Delete members (only that role) without history, e.g. accounts added by mistake. */
+    public const MEMBER_DELETE = 'orchestra_members_member_delete';
+
+    /** Request the deletion of an orchestra account, which an administrator confirms. */
+    public const MEMBER_DELETE_REQUEST = 'orchestra_members_member_delete_request';
+
+    /** Confirm or reject deletion requests and delete any orchestra account. Administrators only. */
+    public const MEMBER_DELETE_ANY = 'orchestra_members_member_delete_any';
+
     /** Choose the fields of the orchestra profile. Administrators only. */
     public const FIELDS_MANAGE = 'orchestra_members_fields_manage';
 
@@ -59,6 +68,9 @@ final class Capabilities
             ->register(self::PROFILE_EDIT_OTHERS)
             ->register(self::STATUS_EDIT, [Roles::ORGANIZER])
             ->register(self::MEMBER_CREATE, [Roles::CONDUCTOR, Roles::ORGANIZER])
+            ->register(self::MEMBER_DELETE, [Roles::ORGANIZER])
+            ->register(self::MEMBER_DELETE_REQUEST, [Roles::ORGANIZER])
+            ->register(self::MEMBER_DELETE_ANY)
             ->register(self::FIELDS_MANAGE)
             ->register(self::EMAIL_SEND, [Roles::CONDUCTOR, Roles::ORGANIZER])
             ->register(self::EMAIL_MEMBER, [Roles::ORGANIZER])

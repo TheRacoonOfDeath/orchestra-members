@@ -105,6 +105,9 @@ add_filter('pre_wp_mail', static function ($result, array $mail) {
     return true;
 }, 10, 2);
 add_filter('orchestra_email_batch_size', static fn (int $size) => (int) get_option('e2e_batch_size', $size));
+// Stands in for orchestra-projects: the users in the option have history.
+add_filter('orchestra_members_member_delete_blockers', static fn (array $blockers, int $userId): array =>
+    in_array($userId, (array) get_option('e2e_history', []), true) ? [...$blockers, 'Has e2e history.'] : $blockers, 10, 2);
 MU
 
 # The tests never check GitHub for updates

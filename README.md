@@ -18,6 +18,10 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   see the list; they see who takes part on each project's page. The list can be searched by name
   (organizers also by email address) and filtered by status and role
 - Active / inactive status, changed by organizers
+- Deleting accounts: organizers delete members without history (e.g. added by mistake) on the
+  member's page; for everyone else they request the deletion with an optional reason, and an
+  administrator confirms or rejects it there (email and wp-admin notice to the administrators, a
+  "Deletion requested" status filter in the member list)
 - Adding WordPress users to the orchestra on the members page (**Add member**) or under
   **Members → Add Member**: conductors and organizers add members, administrators also choose the
   role. The new member receives the WordPress email with a link to set a password.

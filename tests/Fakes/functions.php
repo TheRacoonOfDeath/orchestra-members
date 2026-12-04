@@ -74,6 +74,20 @@ function do_action(string $hookName, mixed ...$args): void
     WordPress::$actions[] = [$hookName, array_values($args)];
 }
 
+function apply_filters(string $hookName, mixed $value, mixed ...$args): mixed
+{
+    foreach (WordPress::$filters[$hookName] ?? [] as $callback) {
+        $value = $callback($value, ...$args);
+    }
+
+    return $value;
+}
+
+function wp_slash(string $value): string
+{
+    return addslashes($value);
+}
+
 function get_userdata(int $userId): WP_User|false
 {
     return WordPress::$users[$userId] ?? false;
@@ -102,9 +116,9 @@ function update_option(string $option, mixed $value, ?bool $autoload = null): bo
     return true;
 }
 
-function current_time(string $type): string
+function current_time(string $type, bool $gmt = false): string
 {
-    return gmdate($type);
+    return gmdate($type === 'mysql' ? 'Y-m-d H:i:s' : $type);
 }
 
 function wp_timezone(): DateTimeZone
@@ -139,9 +153,12 @@ function get_user_meta(int $userId, string $key, bool $single = false): mixed
     return WordPress::$userMeta[$userId][$key] ?? '';
 }
 
+/**
+ * Removes slashes like WordPress does.
+ */
 function update_user_meta(int $userId, string $key, string $value): bool
 {
-    WordPress::$userMeta[$userId][$key] = $value;
+    WordPress::$userMeta[$userId][$key] = stripslashes($value);
 
     return true;
 }
@@ -154,7 +171,8 @@ function delete_user_meta(int $userId, string $key): bool
 }
 
 /**
- * Supports the arguments used by orchestra-members: `role__in`, `meta_key`/`meta_value` and
+ * Supports the arguments used by orchestra-members: `role__in`, `meta_key`/`meta_value` (or
+ * `meta_compare => 'EXISTS'`) and
  * `fields => 'ID'`. Users are ordered by display name.
  *
  * @param array<string, mixed> $args
@@ -165,6 +183,9 @@ function get_users(array $args): array
     $users = array_values(array_filter(WordPress::$users, static function (WP_User $user) use ($args): bool {
         if (isset($args['role__in']) && is_array($args['role__in']) && !array_intersect($args['role__in'], $user->roles)) {
             return false;
+        }
+        if (isset($args['meta_key']) && is_string($args['meta_key']) && ($args['meta_compare'] ?? '') === 'EXISTS') {
+            return isset(WordPress::$userMeta[$user->ID][$args['meta_key']]);
         }
         if (isset($args['meta_key']) && is_string($args['meta_key'])) {
             return (WordPress::$userMeta[$user->ID][$args['meta_key']] ?? null) === ($args['meta_value'] ?? null);
