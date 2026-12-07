@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-members\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:38+0100\n"
+"POT-Creation-Date: 2026-12-07 16:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,7 +59,7 @@ msgstr ""
 
 #: src/Admin/MembersPage.php:50 src/Admin/MembersPage.php:51
 #: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:123
-#: src/Plugin.php:188
+#: src/Plugin.php:196
 msgid "Members"
 msgstr ""
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Profile Fields"
 msgstr ""
 
-#: src/Admin/MembersPage.php:124 src/Ui/MembersView.php:230
+#: src/Admin/MembersPage.php:124 src/Ui/MembersView.php:234
 msgid "You are not allowed to view this profile."
 msgstr ""
 
@@ -106,8 +106,8 @@ msgid ""
 msgstr ""
 
 #: src/Admin/ProfileSection.php:112 src/Privacy/PersonalData.php:79
-#: src/Ui/MembersView.php:67 src/Ui/MembersView.php:188
-#: src/Ui/MembersView.php:465
+#: src/Ui/MembersView.php:70 src/Ui/MembersView.php:192
+#: src/Ui/MembersView.php:469
 msgid "Status"
 msgstr ""
 
@@ -126,16 +126,16 @@ msgid "Send me automatic emails, e.g. when my parts change"
 msgstr ""
 
 #: src/Admin/ProfileSection.php:137 src/Privacy/PersonalData.php:86
-#: src/Privacy/PersonalData.php:187 src/Ui/MembersView.php:238
+#: src/Privacy/PersonalData.php:187 src/Ui/MembersView.php:242
 #: src/Ui/ProfileShortcode.php:96
 msgid "Birth date"
 msgstr ""
 
-#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:180
+#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:184
 msgid "Active"
 msgstr ""
 
-#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:181
+#: src/Admin/StatusLabel.php:11 src/Ui/MembersView.php:185
 msgid "Inactive"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgid "Everyone"
 msgstr ""
 
 #: src/Email/MemberEmailGroups.php:97 src/Ui/MembersShortcode.php:81
-#: src/Ui/MembersShortcode.php:95 src/Ui/MembersView.php:245
+#: src/Ui/MembersShortcode.php:95 src/Ui/MembersView.php:249
 msgid "All members"
 msgstr ""
 
@@ -247,19 +247,19 @@ msgstr ""
 msgid "All organizers"
 msgstr ""
 
-#: src/Plugin.php:189
+#: src/Plugin.php:197
 msgid "Who plays in the orchestra."
 msgstr ""
 
-#: src/Plugin.php:195
+#: src/Plugin.php:203
 msgid "My profile"
 msgstr ""
 
-#: src/Plugin.php:196
+#: src/Plugin.php:204
 msgid "Your name, email address, password and orchestra details."
 msgstr ""
 
-#: src/Plugin.php:208
+#: src/Plugin.php:216
 msgid "Orchestra Members requires Orchestra Core 0.17 or later to be active."
 msgstr ""
 
@@ -280,8 +280,8 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: src/Privacy/PersonalData.php:94 src/Ui/MembersView.php:184
-#: src/Ui/MembersView.php:309 src/Ui/MembersView.php:446
+#: src/Privacy/PersonalData.php:94 src/Ui/MembersView.php:188
+#: src/Ui/MembersView.php:313 src/Ui/MembersView.php:450
 msgid "Deletion requested"
 msgstr ""
 
@@ -548,7 +548,7 @@ msgstr ""
 msgid "You are not allowed to add members."
 msgstr ""
 
-#: src/Ui/MembersShortcode.php:82 src/Ui/MembersView.php:102
+#: src/Ui/MembersShortcode.php:82 src/Ui/MembersView.php:106
 #: src/Ui/NewMemberView.php:55
 msgid "Add member"
 msgstr ""
@@ -557,27 +557,27 @@ msgstr ""
 msgid "You are not allowed to change the profile fields."
 msgstr ""
 
-#: src/Ui/MembersShortcode.php:96 src/Ui/MembersView.php:105
+#: src/Ui/MembersShortcode.php:96 src/Ui/MembersView.php:109
 msgid "Profile fields"
 msgstr ""
 
-#: src/Ui/MembersView.php:63 src/Ui/MembersView.php:175
+#: src/Ui/MembersView.php:66 src/Ui/MembersView.php:179
 #: src/Ui/ProfileShortcode.php:54
 msgid "Name"
 msgstr ""
 
-#: src/Ui/MembersView.php:65 src/Ui/MembersView.php:236
+#: src/Ui/MembersView.php:68 src/Ui/MembersView.php:240
 #: src/Ui/NewMemberView.php:32
 msgid "Email"
 msgstr ""
 
-#: src/Ui/MembersView.php:66 src/Ui/MembersView.php:194
-#: src/Ui/MembersView.php:237 src/Ui/NewMemberView.php:45
+#: src/Ui/MembersView.php:69 src/Ui/MembersView.php:198
+#: src/Ui/MembersView.php:241 src/Ui/NewMemberView.php:45
 msgid "Role"
 msgstr ""
 
 #. translators: %d: number of people in the list
-#: src/Ui/MembersView.php:92
+#: src/Ui/MembersView.php:96
 #, php-format
 msgid "%d person"
 msgid_plural "%d people"
@@ -585,148 +585,152 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of people found, 2: number of all people in the list
-#: src/Ui/MembersView.php:95
+#: src/Ui/MembersView.php:99
 #, php-format
 msgid "%1$d of %2$d person"
 msgid_plural "%1$d of %2$d people"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Ui/MembersView.php:114
+#: src/Ui/MembersView.php:118
 msgid "No members found."
 msgstr ""
 
-#: src/Ui/MembersView.php:172
+#: src/Ui/MembersView.php:176
 msgid "Search members"
 msgstr ""
 
-#: src/Ui/MembersView.php:174
+#: src/Ui/MembersView.php:178
 msgid "Name or email address"
 msgstr ""
 
-#: src/Ui/MembersView.php:179
+#: src/Ui/MembersView.php:183
 msgid "All statuses"
 msgstr ""
 
-#: src/Ui/MembersView.php:195
+#: src/Ui/MembersView.php:199
 msgid "All roles"
 msgstr ""
 
-#: src/Ui/MembersView.php:200
+#: src/Ui/MembersView.php:204
 msgid "Filter"
 msgstr ""
 
-#: src/Ui/MembersView.php:202
+#: src/Ui/MembersView.php:206
 msgid "Show all"
 msgstr ""
 
-#: src/Ui/MembersView.php:253
+#: src/Ui/MembersView.php:257
 msgid "Edit your profile"
 msgstr ""
 
-#: src/Ui/MembersView.php:261
+#: src/Ui/MembersView.php:265
 msgid "Write an email"
 msgstr ""
 
-#: src/Ui/MembersView.php:285
+#: src/Ui/MembersView.php:289
 msgid ""
 "Delete this account permanently? This cannot be undone. Their history in the "
 "orchestra no longer shows their name."
 msgstr ""
 
-#: src/Ui/MembersView.php:293
+#: src/Ui/MembersView.php:297
 msgid "Reason:"
 msgstr ""
 
-#: src/Ui/MembersView.php:304
+#: src/Ui/MembersView.php:308
 msgid "Reject request"
 msgstr ""
 
-#: src/Ui/MembersView.php:306
+#: src/Ui/MembersView.php:310
 msgid "Withdraw request"
 msgstr ""
 
-#: src/Ui/MembersView.php:318 src/Ui/MembersView.php:333
-#: src/Ui/MembersView.php:364 src/Ui/MembersView.php:413
+#: src/Ui/MembersView.php:322 src/Ui/MembersView.php:337
+#: src/Ui/MembersView.php:368 src/Ui/MembersView.php:417
 msgid "Delete account"
 msgstr ""
 
-#: src/Ui/MembersView.php:320
+#: src/Ui/MembersView.php:324
 msgid ""
 "Deleting is permanent. Their history in the orchestra (decisions, payments, "
 "parts) is kept as \"Former member\"; everything else about them is deleted."
 msgstr ""
 
-#: src/Ui/MembersView.php:335
+#: src/Ui/MembersView.php:339
 msgid ""
 "This member has no history in the orchestra yet, e.g. because they were "
 "added by mistake. Their account can be deleted permanently."
 msgstr ""
 
-#: src/Ui/MembersView.php:340
+#: src/Ui/MembersView.php:344
 msgid "Delete this account permanently? This cannot be undone."
 msgstr ""
 
-#: src/Ui/MembersView.php:351
+#: src/Ui/MembersView.php:355
 msgid ""
 "Only an administrator can delete this account. Request the deletion, e.g. "
 "when a former member asks for it; their history is then kept as \"Former "
 "member\"."
 msgstr ""
 
-#: src/Ui/MembersView.php:372
+#: src/Ui/MembersView.php:376
 msgid "Request the deletion of this account from the administrators?"
 msgstr ""
 
-#: src/Ui/MembersView.php:379
+#: src/Ui/MembersView.php:383
 msgid "Reason (optional)"
 msgstr ""
 
-#: src/Ui/MembersView.php:382
+#: src/Ui/MembersView.php:386
 msgid "The administrators see it with the request."
 msgstr ""
 
-#: src/Ui/MembersView.php:385
+#: src/Ui/MembersView.php:389
 msgid "Request deletion"
 msgstr ""
 
 #. translators: %s: date
-#: src/Ui/MembersView.php:399
+#: src/Ui/MembersView.php:403
 #, php-format
 msgid "The deletion of this account was requested on %s."
 msgstr ""
 
 #. translators: 1: name of the organizer, 2: date
-#: src/Ui/MembersView.php:402
+#: src/Ui/MembersView.php:406
 #, php-format
 msgid "%1$s requested the deletion of this account on %2$s."
 msgstr ""
 
-#: src/Ui/MembersView.php:453
+#: src/Ui/MembersView.php:457
 msgid ""
 "Set this member inactive? They can no longer log in, and their sensitive "
 "profile data is deleted."
 msgstr ""
 
-#: src/Ui/MembersView.php:456
+#: src/Ui/MembersView.php:460
 msgid "Reactivate this member? They can log in again."
 msgstr ""
 
-#: src/Ui/MembersView.php:459
+#: src/Ui/MembersView.php:463
 msgid ""
 "Inactive members cannot log in and receive no emails. Their history is kept."
 msgstr ""
 
-#: src/Ui/MembersView.php:462
+#: src/Ui/MembersView.php:466
 msgid "Reactivated members can log in again and respond to open projects."
 msgstr ""
 
-#: src/Ui/MembersView.php:470
+#: src/Ui/MembersView.php:474
+msgid "Set inactive"
+msgstr ""
+
+#: src/Ui/MembersView.php:474
 msgid "Reactivate"
 msgstr ""
 
-#: src/Ui/MembersView.php:470
-msgid "Set inactive"
+#: src/Ui/MembersView.php:498
+msgid "Status hint"
 msgstr ""
 
 #. translators: %s: name of the new member

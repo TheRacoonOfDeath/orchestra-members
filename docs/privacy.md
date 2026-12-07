@@ -29,6 +29,9 @@ orchestra needs.
   values of all profile fields. The inactive status and the choice not to receive automatic emails
   are kept, so that an erased account stays blocked and receives none; the eraser reports them as
   retained.
+- Since 0.25, other plugins can show organizers a hint next to an active member's status (e.g.
+  when they last took part in a project, from orchestra-projects). It is derived when the page is
+  shown and not stored; only those who may change the status see it.
 - Organizers can download the profiles of a project's accepted participants as a CSV file
   (orchestra-projects), with the birth date and the age at the start of the project. Such files leave the site; delete them when they are no longer needed.
 - **Settings → Privacy** offers a suggested text for the privacy policy: who creates accounts, who

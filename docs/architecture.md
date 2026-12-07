@@ -90,6 +90,14 @@ The list has a search (`orchestra_members_q`) in names, and for organizers also 
 addresses, and organizers filter it by status (`orchestra_members_status`: active, inactive) and
 role (`orchestra_members_role`), see `MemberFilter`.
 
+Since 0.25, the status of an active member can have a **hint**, a "?" (`Html::hint()` of
+orchestra-core 0.23) whose text shows on hover or click, in the list and next to the status on the
+member's page. Other plugins give the hints through the filter `orchestra_members_status_hints`
+(see [api.md](api.md#status-hints)); orchestra-projects 0.51 says when a player last took part in a
+project, if that was over a year ago. `Status\StatusHints` asks only for users with
+`orchestra_members_status_edit`, and only for the active members whose status they may change
+(`StatusService::refusal()`: not administrators, not themselves), once per page. Nothing is stored.
+
 ## Components
 
 | Class | Responsibility |
@@ -106,6 +114,7 @@ role (`orchestra_members_role`), see `MemberFilter`.
 | `Profile\ProfileInput` | Normalizes and validates the profile form |
 | `Ui\ProfileFieldsView`, `Ui\ProfileFieldsController` | The profile fields form and its handler |
 | `Status\StatusService` | Deactivation and reactivation, and who may be deactivated |
+| `Status\StatusHints` | The hints next to the status, from other plugins |
 | `Status\LoginBlocker` | Blocks inactive members on login |
 | `Admin\ProfileSection` | The "Orchestra" section on profile.php and user-edit.php, with the Orchestra role for administrators |
 | `Account\OrchestraRole` | Sets the Orchestra role of a user and keeps their other roles |

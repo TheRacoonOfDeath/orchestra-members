@@ -17,7 +17,10 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   organizers; emails, roles, status, profiles and status changes for organizers. Members do not
   see the list; they see who takes part on each project's page. The list can be searched by name
   (organizers also by email address) and filtered by status and role
-- Active / inactive status, changed by organizers
+- Active / inactive status, changed by organizers. With
+  [orchestra-projects](https://github.com/TheRacoonOfDeath/orchestra-projects), a "?" next to the status
+  of a player who has not taken part in a project for over a year says when they last did and
+  recommends setting them inactive (only for those who may change the status)
 - Deleting accounts: organizers delete members without history (e.g. added by mistake) on the
   member's page; for everyone else they request the deletion with an optional reason, and an
   administrator confirms or rejects it there (email and wp-admin notice to the administrators, a
@@ -53,7 +56,7 @@ have an account.
 
 ## Installation
 
-1. Install and activate orchestra-core 0.4 or later.
+1. Install and activate orchestra-core 0.23 or later.
 2. Upload `orchestra-members-{VERSION}.zip` under **Plugins → Add New → Upload Plugin** and activate it.
 
 3. Create the Orchestra pages (**Create Orchestra pages** in wp-admin), or put the shortcodes on pages.

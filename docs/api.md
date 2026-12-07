@@ -63,6 +63,21 @@ project is open:
 add_action('orchestra_members_member_activated', function (int $userId): void { … });
 ```
 
+## Status hints
+
+Since 0.25, plugins can show a hint next to the status of an active member, e.g. that the member has
+not taken part in a project for over a year (orchestra-projects 0.51). It is a "?" in the member
+list and on the member's page whose text shows on hover or click (orchestra-core's `Html::hint()`).
+
+| Filter | Arguments | Returns |
+|--------|-----------|---------|
+| `orchestra_members_status_hints` (`Status\StatusHints::FILTER`) | `array<int, string> $hints, list<int> $userIds` | User ID => hint (plain text, escaped by orchestra-members), e.g. `Last took part in a project on 12 May 2025 (Spring Concert). Consider setting this member inactive.` |
+
+It is applied once per page, only for users with `orchestra_members_status_edit`, and `$userIds`
+holds only the active members whose status they may change. Hints for other users and empty hints
+are ignored; one hint per member, so add to `$hints` instead of replacing it. Check your own
+capabilities before revealing data in a hint.
+
 ## Deleting accounts
 
 Since 0.24, organizers delete members without history directly (see

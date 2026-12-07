@@ -20,6 +20,7 @@ use Orchestra\Members\MemberDirectory;
 use Orchestra\Members\MemberFilter;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileRepository;
+use Orchestra\Members\Status\StatusHints;
 use Orchestra\Members\Status\StatusService;
 
 /**
@@ -37,6 +38,7 @@ final class MembersView
         private readonly StatusService $status,
         private readonly ProfileFields $fields,
         private readonly MemberDeletion $deletion,
+        private readonly StatusHints $hints,
     ) {
     }
 
@@ -59,6 +61,7 @@ final class MembersView
         $requested = $seesRequests ? $this->deletion->pendingUserIds() : [];
         $filter = self::filter($privileged, $seesRequests, $requested);
         $members = $filter->apply($all);
+        $hints = $this->hints->for($members, \get_current_user_id(), \current_user_can(Capabilities::STATUS_EDIT));
 
         $headings = [\__('Name', 'orchestra-members')];
         if ($privileged) {
@@ -81,6 +84,7 @@ final class MembersView
                     . \esc_html($member->email) . '</a>';
                 $row[] = '<span class="orchestra-compact-meta">' . \esc_html(self::roleNames($member)) . '</span>';
                 $row[] = self::statusBadge($member->active)
+                    . (isset($hints[$member->id]) ? ' ' . self::statusHint($hints[$member->id]) : '')
                     . (\in_array($member->id, $requested, true) ? ' ' . self::deletionRequestedBadge() : '');
             }
             $rows[] = $row;
@@ -244,7 +248,7 @@ final class MembersView
         $html = '<p class="orchestra-back"><a href="' . \esc_url($url(null)) . '">&larr; '
             . \esc_html__('All members', 'orchestra-members') . '</a></p>'
             . '<div class="orchestra-card"><div class="orchestra-toolbar"><h2 class="orchestra-card__title">'
-            . \esc_html($member->displayName) . '</h2>' . self::statusBadge($profile->active) . '</div>'
+            . \esc_html($member->displayName) . '</h2>' . self::statusWithHint($member, $profile->active) . '</div>'
             . Html::details($details);
 
         if ($memberId === \get_current_user_id() && \current_user_can(Capabilities::PROFILE_EDIT, $memberId)) {
@@ -472,6 +476,26 @@ final class MembersView
                 $confirm,
                 $active ? 'danger' : 'primary'
             ) . '</div>';
+    }
+
+    /**
+     * The status badge of a member's page, with the hint for those who may change the status.
+     */
+    private function statusWithHint(Member $member, bool $active): string
+    {
+        $hint = $this->hints->for([$member], \get_current_user_id(), \current_user_can(Capabilities::STATUS_EDIT));
+
+        return isset($hint[$member->id])
+            ? '<span>' . self::statusBadge($active) . ' ' . self::statusHint($hint[$member->id]) . '</span>'
+            : self::statusBadge($active);
+    }
+
+    /**
+     * A "?" whose text explains the hint (orchestra-core 0.23).
+     */
+    private static function statusHint(string $hint): string
+    {
+        return Html::hint($hint, \__('Status hint', 'orchestra-members'));
     }
 
     public static function statusBadge(bool $active): string

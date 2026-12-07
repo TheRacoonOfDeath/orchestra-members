@@ -25,6 +25,7 @@ use Orchestra\Members\Privacy\PersonalData;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileRepository;
 use Orchestra\Members\Status\LoginBlocker;
+use Orchestra\Members\Status\StatusHints;
 use Orchestra\Members\Status\StatusService;
 use Orchestra\Members\Ui\MembersShortcode;
 use Orchestra\Members\Ui\MembersView;
@@ -142,7 +143,14 @@ final class Plugin
             }
         }
 
-        $view = new MembersView($this->directory, $this->profiles, $this->status, $this->fields, $deletion);
+        $view = new MembersView(
+            $this->directory,
+            $this->profiles,
+            $this->status,
+            $this->fields,
+            $deletion,
+            new StatusHints($this->status)
+        );
         $fieldsView = new ProfileFieldsView($this->fields);
         $newView = new NewMemberView();
         (new NewMemberController(new MemberCreator()))->register();
