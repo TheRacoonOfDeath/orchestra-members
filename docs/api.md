@@ -66,7 +66,7 @@ add_action('orchestra_members_member_activated', function (int $userId): void { 
 ## Status hints
 
 Since 0.25, plugins can show a hint next to the status of an active member, e.g. that the member has
-not taken part in a project for over a year (orchestra-projects 0.51). It is a "?" in the member
+not taken part in a project for over a year (orchestra-projects 0.52). It is a "?" in the member
 list and on the member's page whose text shows on hover or click (orchestra-core's `Html::hint()`).
 
 | Filter | Arguments | Returns |
