@@ -112,6 +112,7 @@ project, if that was over a year ago. `Status\StatusHints` asks only for users w
 | `Profile\ProfileFieldsInput` | Reads and validates the form in which the fields are changed |
 | `Profile\ProfileRepository` | Reads and writes the user meta |
 | `Profile\ProfileInput` | Normalizes and validates the profile form |
+| `Profile\ProfileSettings`, `Profile\ProfileSetting` | The checkboxes of other plugins in the section "Display" of the profile |
 | `Ui\ProfileFieldsView`, `Ui\ProfileFieldsController` | The profile fields form and its handler |
 | `Status\StatusService` | Deactivation and reactivation, and who may be deactivated |
 | `Status\StatusHints` | The hints next to the status, from other plugins |
@@ -204,6 +205,17 @@ preselected.
 
 It also removes inactive members from **every** group, including those of other plugins, through
 `orchestra_email_recipients`.
+
+## Profile settings of other plugins
+
+Since 0.26, other plugins can add checkboxes to a section **Display** of the profile
+(`[orchestra_profile]` and the "Orchestra" section in wp-admin), e.g. orchestra-decorations'
+"Show seasonal decorations". They describe them through a filter and store the choices themselves
+when the profile is saved (see [api.md](api.md#profile-settings)); orchestra-members renders and
+escapes the checkboxes and stores nothing. The section is shown to everyone who may edit the
+profile, also to administrators without an Orchestra role, and it is empty (hidden) while no
+plugin adds a setting. Like the automatic emails, the form sends a hidden marker per checkbox, so
+only the settings that were on the form are saved.
 
 ## Automatic emails
 

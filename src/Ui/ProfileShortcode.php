@@ -12,6 +12,7 @@ use Orchestra\Members\MemberDirectory;
 use Orchestra\Members\Profile\AccountInput;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileRepository;
+use Orchestra\Members\Profile\ProfileSettings;
 
 /**
  * `[orchestra_profile]`: the user's own profile: name, email address, password and the orchestra
@@ -24,6 +25,7 @@ final class ProfileShortcode
     public function __construct(
         private readonly ProfileRepository $profiles,
         private readonly ProfileFields $fields,
+        private readonly ProfileSettings $settings,
     ) {
     }
 
@@ -124,6 +126,21 @@ final class ProfileShortcode
                     'Emails that conductors and organizers write to you are sent either way.',
                     'orchestra-members'
                 ) . '</span></fieldset>';
+        }
+
+        $settings = $this->settings->for($user->ID);
+        if ($settings !== []) {
+            $html .= '<fieldset class="orchestra-fieldset orchestra-stack"><legend>'
+                . \esc_html__('Display', 'orchestra-members') . '</legend>';
+            foreach ($settings as $setting) {
+                $html .= '<label class="orchestra-checkbox">'
+                    . ProfileSettings::checkbox($setting, 'orchestra-profile-setting-' . $setting->id)
+                    . ' <span>' . \esc_html($setting->label) . '</span></label>'
+                    . ($setting->hint === ''
+                        ? ''
+                        : '<span class="orchestra-field__hint">' . \esc_html($setting->hint) . '</span>');
+            }
+            $html .= '</fieldset>';
         }
 
         $save = Form::submit(\__('Save', 'orchestra-members'), 'primary');

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-members\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 16:06+0100\n"
+"POT-Creation-Date: 2026-12-07 21:27+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -57,7 +57,7 @@ msgstr "Bitte wähle eine Rolle."
 
 #: src/Admin/MembersPage.php:50 src/Admin/MembersPage.php:51
 #: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:123
-#: src/Plugin.php:196
+#: src/Plugin.php:198
 msgid "Members"
 msgstr "Mitglieder"
 
@@ -79,26 +79,26 @@ msgstr "Profilfelder"
 msgid "You are not allowed to view this profile."
 msgstr "Du darfst dieses Profil nicht ansehen."
 
-#: src/Admin/ProfileSection.php:68 src/Email/MemberEmailGroups.php:93
-#: src/Ui/ProfileShortcode.php:93
+#: src/Admin/ProfileSection.php:72 src/Email/MemberEmailGroups.php:93
+#: src/Ui/ProfileShortcode.php:95
 msgid "Orchestra"
 msgstr "Orchester"
 
-#: src/Admin/ProfileSection.php:82
+#: src/Admin/ProfileSection.php:89
 msgid ""
 "Only you, the organizers and the administrators can see this information."
 msgstr ""
 "Nur du, die Organisatoren und die Administratoren können diese Angaben sehen."
 
-#: src/Admin/ProfileSection.php:93
+#: src/Admin/ProfileSection.php:100
 msgid "None"
 msgstr "Keine"
 
-#: src/Admin/ProfileSection.php:98
+#: src/Admin/ProfileSection.php:105
 msgid "Orchestra role"
 msgstr "Orchesterrolle"
 
-#: src/Admin/ProfileSection.php:102
+#: src/Admin/ProfileSection.php:109
 msgid ""
 "In addition to the WordPress role, e.g. for an administrator who plays in "
 "the orchestra."
@@ -106,13 +106,17 @@ msgstr ""
 "Zusätzlich zur WordPress-Rolle, z. B. für einen Administrator, der im "
 "Orchester spielt."
 
-#: src/Admin/ProfileSection.php:112 src/Privacy/PersonalData.php:79
+#: src/Admin/ProfileSection.php:120 src/Ui/ProfileShortcode.php:134
+msgid "Display"
+msgstr "Darstellung"
+
+#: src/Admin/ProfileSection.php:134 src/Privacy/PersonalData.php:79
 #: src/Ui/MembersView.php:70 src/Ui/MembersView.php:192
 #: src/Ui/MembersView.php:469
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/ProfileSection.php:117
+#: src/Admin/ProfileSection.php:139
 msgid ""
 "The sensitive profile data of inactive members is deleted. It can be entered "
 "again once active."
@@ -120,17 +124,17 @@ msgstr ""
 "Die sensiblen Profildaten inaktiver Mitglieder werden gelöscht. Sie können "
 "nach der Reaktivierung erneut eingegeben werden."
 
-#: src/Admin/ProfileSection.php:126 src/Ui/ProfileShortcode.php:117
+#: src/Admin/ProfileSection.php:148 src/Ui/ProfileShortcode.php:119
 msgid "Emails"
 msgstr "E-Mails"
 
-#: src/Admin/ProfileSection.php:133 src/Ui/ProfileShortcode.php:122
+#: src/Admin/ProfileSection.php:155 src/Ui/ProfileShortcode.php:124
 msgid "Send me automatic emails, e.g. when my parts change"
 msgstr "Schick mir automatische E-Mails, z. B. wenn sich meine Stimmen ändern"
 
-#: src/Admin/ProfileSection.php:137 src/Privacy/PersonalData.php:86
+#: src/Admin/ProfileSection.php:159 src/Privacy/PersonalData.php:86
 #: src/Privacy/PersonalData.php:187 src/Ui/MembersView.php:242
-#: src/Ui/ProfileShortcode.php:96
+#: src/Ui/ProfileShortcode.php:98
 msgid "Birth date"
 msgstr "Geburtsdatum"
 
@@ -263,20 +267,20 @@ msgstr "Alle Dirigenten"
 msgid "All organizers"
 msgstr "Alle Organisatoren"
 
-#: src/Plugin.php:197
+#: src/Plugin.php:199
 msgid "Who plays in the orchestra."
 msgstr "Wer im Orchester spielt."
 
-#: src/Plugin.php:203
+#: src/Plugin.php:205
 msgid "My profile"
 msgstr "Mein Profil"
 
-#: src/Plugin.php:204
+#: src/Plugin.php:206
 msgid "Your name, email address, password and orchestra details."
 msgstr ""
 "Dein Name, deine E-Mail-Adresse, dein Passwort und deine Orchesterangaben."
 
-#: src/Plugin.php:216
+#: src/Plugin.php:218
 msgid "Orchestra Members requires Orchestra Core 0.17 or later to be active."
 msgstr "Orchestra Members benötigt ein aktives Orchestra Core ab Version 0.17."
 
@@ -616,7 +620,7 @@ msgid "Profile fields"
 msgstr "Profilfelder"
 
 #: src/Ui/MembersView.php:66 src/Ui/MembersView.php:179
-#: src/Ui/ProfileShortcode.php:54
+#: src/Ui/ProfileShortcode.php:56
 msgid "Name"
 msgstr "Name"
 
@@ -793,12 +797,12 @@ msgstr ""
 "antworten."
 
 #: src/Ui/MembersView.php:474
-msgid "Set inactive"
-msgstr "Inaktiv setzen"
-
-#: src/Ui/MembersView.php:474
 msgid "Reactivate"
 msgstr "Reaktivieren"
+
+#: src/Ui/MembersView.php:474
+msgid "Set inactive"
+msgstr "Inaktiv setzen"
 
 #: src/Ui/MembersView.php:498
 msgid "Status hint"
@@ -826,11 +830,11 @@ msgstr ""
 "Das neue Mitglied bekommt eine E-Mail mit einem Link, um ein Passwort "
 "festzulegen."
 
-#: src/Ui/ProfileController.php:44
+#: src/Ui/ProfileController.php:46
 msgid "You are not allowed to edit this profile."
 msgstr "Du darfst dieses Profil nicht bearbeiten."
 
-#: src/Ui/ProfileController.php:83
+#: src/Ui/ProfileController.php:86
 msgid "Your profile has been saved."
 msgstr "Dein Profil wurde gespeichert."
 
@@ -864,7 +868,7 @@ msgstr ""
 "gelöscht, wenn ein Mitglied auf inaktiv gesetzt wird."
 
 #: src/Ui/ProfileFieldsView.php:40 src/Ui/ProfileFieldsView.php:91
-#: src/Ui/ProfileShortcode.php:129
+#: src/Ui/ProfileShortcode.php:146
 msgid "Save"
 msgstr "Speichern"
 
@@ -949,47 +953,47 @@ msgstr "Mitglieder können eine eigene Antwort schreiben, höchstens %d Zeichen.
 msgid "Choices, one per line"
 msgstr "Auswahlmöglichkeiten, eine pro Zeile"
 
-#: src/Ui/ProfileShortcode.php:41
+#: src/Ui/ProfileShortcode.php:43
 msgid "Please log in to edit your profile."
 msgstr "Bitte logge dich ein, um dein Profil zu bearbeiten."
 
-#: src/Ui/ProfileShortcode.php:45
+#: src/Ui/ProfileShortcode.php:47
 msgid "You are not allowed to edit your profile."
 msgstr "Du darfst dein Profil nicht bearbeiten."
 
-#: src/Ui/ProfileShortcode.php:51
+#: src/Ui/ProfileShortcode.php:53
 msgid "Account"
 msgstr "Konto"
 
-#: src/Ui/ProfileShortcode.php:58
+#: src/Ui/ProfileShortcode.php:60
 msgid "Shown to the other members."
 msgstr "Wird den anderen Mitgliedern angezeigt."
 
-#: src/Ui/ProfileShortcode.php:62
+#: src/Ui/ProfileShortcode.php:64
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: src/Ui/ProfileShortcode.php:69
+#: src/Ui/ProfileShortcode.php:71
 msgid "New password"
 msgstr "Neues Passwort"
 
-#: src/Ui/ProfileShortcode.php:72
+#: src/Ui/ProfileShortcode.php:74
 msgid "Leave empty to keep your password."
 msgstr "Leer lassen, um dein Passwort zu behalten."
 
-#: src/Ui/ProfileShortcode.php:76
+#: src/Ui/ProfileShortcode.php:78
 msgid "Repeat new password"
 msgstr "Neues Passwort wiederholen"
 
-#: src/Ui/ProfileShortcode.php:83
+#: src/Ui/ProfileShortcode.php:85
 msgid "Current password"
 msgstr "Aktuelles Passwort"
 
-#: src/Ui/ProfileShortcode.php:86
+#: src/Ui/ProfileShortcode.php:88
 msgid "Only needed to change your email address or password."
 msgstr "Nur nötig, um deine E-Mail-Adresse oder dein Passwort zu ändern."
 
-#: src/Ui/ProfileShortcode.php:110
+#: src/Ui/ProfileShortcode.php:112
 msgid ""
 "Entering this information is voluntary. Only you, the organizers and the "
 "administrators can see it."
@@ -997,13 +1001,13 @@ msgstr ""
 "Diese Angaben sind freiwillig. Nur du, die Organisatoren und die "
 "Administratoren können sie sehen."
 
-#: src/Ui/ProfileShortcode.php:124
+#: src/Ui/ProfileShortcode.php:126
 msgid "Emails that conductors and organizers write to you are sent either way."
 msgstr ""
 "E-Mails, die dir Dirigenten und Organisatoren schreiben, bekommst du in "
 "jedem Fall."
 
-#: src/Ui/ProfileShortcode.php:142
+#: src/Ui/ProfileShortcode.php:159
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 

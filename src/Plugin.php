@@ -24,6 +24,7 @@ use Orchestra\Members\Email\MemberEmailGroups;
 use Orchestra\Members\Privacy\PersonalData;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileRepository;
+use Orchestra\Members\Profile\ProfileSettings;
 use Orchestra\Members\Status\LoginBlocker;
 use Orchestra\Members\Status\StatusHints;
 use Orchestra\Members\Status\StatusService;
@@ -152,19 +153,20 @@ final class Plugin
             new StatusHints($this->status)
         );
         $fieldsView = new ProfileFieldsView($this->fields);
+        $profileSettings = new ProfileSettings();
         $newView = new NewMemberView();
         (new NewMemberController(new MemberCreator()))->register();
         (new StatusController($this->status))->register();
         (new DeletionController($deletion))->register();
-        (new ProfileController($this->profiles, $this->fields))->register();
+        (new ProfileController($this->profiles, $this->fields, $profileSettings))->register();
         (new ProfileFieldsController($this->fields, $this->profiles))->register();
         (new MembersShortcode($view, $fieldsView, $newView))->register();
-        (new ProfileShortcode($this->profiles, $this->fields))->register();
+        (new ProfileShortcode($this->profiles, $this->fields, $profileSettings))->register();
         \add_action(Menu::REGISTER_ACTION, [$this, 'registerMenuItems']);
 
         if (\is_admin()) {
             (new MembersPage($view, $fieldsView, $newView))->register();
-            (new ProfileSection($this->profiles, $this->fields))->register();
+            (new ProfileSection($this->profiles, $this->fields, $profileSettings))->register();
             (new UserListColumn($this->profiles))->register();
             (new DeletionNotice($requests))->register();
         }

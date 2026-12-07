@@ -13,6 +13,8 @@ use Orchestra\Members\Profile\Profile;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileInput;
 use Orchestra\Members\Profile\ProfileRepository;
+use Orchestra\Members\Profile\ProfileSetting;
+use Orchestra\Members\Profile\ProfileSettings;
 use Orchestra\Members\Ui\ProfileFieldControl;
 use WP_Error;
 use WP_User;
@@ -37,6 +39,7 @@ final class ProfileSection
     public function __construct(
         private readonly ProfileRepository $profiles,
         private readonly ProfileFields $fields,
+        private readonly ProfileSettings $settings,
     ) {
     }
 
@@ -61,7 +64,8 @@ final class ProfileSection
             && \current_user_can(Capabilities::PROFILE_READ, $user->ID)
             ? $this->profiles->find($user->ID)
             : null;
-        if (!$choosesRole && $profile === null) {
+        $settings = \current_user_can(Capabilities::PROFILE_EDIT, $user->ID) ? $this->settings->for($user->ID) : [];
+        if (!$choosesRole && $profile === null && $settings === []) {
             return;
         }
 
@@ -73,6 +77,9 @@ final class ProfileSection
         }
         if ($profile !== null) {
             $this->renderProfile($user, $profile);
+        }
+        if ($settings !== []) {
+            self::renderSettings($settings);
         }
         echo '</table>';
 
@@ -103,6 +110,21 @@ final class ProfileSection
                 'orchestra-members'
             )
             . '</p></td></tr>'; // escaped above
+    }
+
+    /**
+     * @param list<ProfileSetting> $settings
+     */
+    private static function renderSettings(array $settings): void
+    {
+        echo '<tr><th>' . \esc_html__('Display', 'orchestra-members') . '</th><td>';
+        foreach ($settings as $setting) {
+            echo '<label>' . ProfileSettings::checkbox($setting, 'orchestra-profile-setting-' . $setting->id) . ' '
+                . \esc_html($setting->label) . '</label>'
+                . ($setting->hint === '' ? '' : '<p class="description">' . \esc_html($setting->hint) . '</p>')
+                . '<br>';
+        }
+        echo '</td></tr>';
     }
 
     private function renderProfile(WP_User $user, Profile $profile): void
@@ -156,6 +178,8 @@ final class ProfileSection
         if (!self::verifiedNonce() || !\current_user_can(Capabilities::PROFILE_EDIT, $userId)) {
             return;
         }
+        // Also for users without an Orchestra role, e.g. an administrator who only manages the site.
+        $this->settings->save($userId, $_POST);
         $user = \get_userdata($userId);
         if (!$user instanceof WP_User || MemberDirectory::orchestraRoles($user) === []) {
             return;

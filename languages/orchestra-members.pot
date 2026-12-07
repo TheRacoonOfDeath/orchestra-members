@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-members\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 16:06+0100\n"
+"POT-Creation-Date: 2026-12-07 21:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,7 +59,7 @@ msgstr ""
 
 #: src/Admin/MembersPage.php:50 src/Admin/MembersPage.php:51
 #: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:123
-#: src/Plugin.php:196
+#: src/Plugin.php:198
 msgid "Members"
 msgstr ""
 
@@ -81,53 +81,57 @@ msgstr ""
 msgid "You are not allowed to view this profile."
 msgstr ""
 
-#: src/Admin/ProfileSection.php:68 src/Email/MemberEmailGroups.php:93
-#: src/Ui/ProfileShortcode.php:93
+#: src/Admin/ProfileSection.php:72 src/Email/MemberEmailGroups.php:93
+#: src/Ui/ProfileShortcode.php:95
 msgid "Orchestra"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:82
+#: src/Admin/ProfileSection.php:89
 msgid ""
 "Only you, the organizers and the administrators can see this information."
 msgstr ""
 
-#: src/Admin/ProfileSection.php:93
+#: src/Admin/ProfileSection.php:100
 msgid "None"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:98
+#: src/Admin/ProfileSection.php:105
 msgid "Orchestra role"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:102
+#: src/Admin/ProfileSection.php:109
 msgid ""
 "In addition to the WordPress role, e.g. for an administrator who plays in "
 "the orchestra."
 msgstr ""
 
-#: src/Admin/ProfileSection.php:112 src/Privacy/PersonalData.php:79
+#: src/Admin/ProfileSection.php:120 src/Ui/ProfileShortcode.php:134
+msgid "Display"
+msgstr ""
+
+#: src/Admin/ProfileSection.php:134 src/Privacy/PersonalData.php:79
 #: src/Ui/MembersView.php:70 src/Ui/MembersView.php:192
 #: src/Ui/MembersView.php:469
 msgid "Status"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:117
+#: src/Admin/ProfileSection.php:139
 msgid ""
 "The sensitive profile data of inactive members is deleted. It can be entered "
 "again once active."
 msgstr ""
 
-#: src/Admin/ProfileSection.php:126 src/Ui/ProfileShortcode.php:117
+#: src/Admin/ProfileSection.php:148 src/Ui/ProfileShortcode.php:119
 msgid "Emails"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:133 src/Ui/ProfileShortcode.php:122
+#: src/Admin/ProfileSection.php:155 src/Ui/ProfileShortcode.php:124
 msgid "Send me automatic emails, e.g. when my parts change"
 msgstr ""
 
-#: src/Admin/ProfileSection.php:137 src/Privacy/PersonalData.php:86
+#: src/Admin/ProfileSection.php:159 src/Privacy/PersonalData.php:86
 #: src/Privacy/PersonalData.php:187 src/Ui/MembersView.php:242
-#: src/Ui/ProfileShortcode.php:96
+#: src/Ui/ProfileShortcode.php:98
 msgid "Birth date"
 msgstr ""
 
@@ -247,19 +251,19 @@ msgstr ""
 msgid "All organizers"
 msgstr ""
 
-#: src/Plugin.php:197
+#: src/Plugin.php:199
 msgid "Who plays in the orchestra."
 msgstr ""
 
-#: src/Plugin.php:203
+#: src/Plugin.php:205
 msgid "My profile"
 msgstr ""
 
-#: src/Plugin.php:204
+#: src/Plugin.php:206
 msgid "Your name, email address, password and orchestra details."
 msgstr ""
 
-#: src/Plugin.php:216
+#: src/Plugin.php:218
 msgid "Orchestra Members requires Orchestra Core 0.17 or later to be active."
 msgstr ""
 
@@ -562,7 +566,7 @@ msgid "Profile fields"
 msgstr ""
 
 #: src/Ui/MembersView.php:66 src/Ui/MembersView.php:179
-#: src/Ui/ProfileShortcode.php:54
+#: src/Ui/ProfileShortcode.php:56
 msgid "Name"
 msgstr ""
 
@@ -722,11 +726,11 @@ msgid "Reactivated members can log in again and respond to open projects."
 msgstr ""
 
 #: src/Ui/MembersView.php:474
-msgid "Set inactive"
+msgid "Reactivate"
 msgstr ""
 
 #: src/Ui/MembersView.php:474
-msgid "Reactivate"
+msgid "Set inactive"
 msgstr ""
 
 #: src/Ui/MembersView.php:498
@@ -751,11 +755,11 @@ msgstr ""
 msgid "The new member receives an email with a link to set a password."
 msgstr ""
 
-#: src/Ui/ProfileController.php:44
+#: src/Ui/ProfileController.php:46
 msgid "You are not allowed to edit this profile."
 msgstr ""
 
-#: src/Ui/ProfileController.php:83
+#: src/Ui/ProfileController.php:86
 msgid "Your profile has been saved."
 msgstr ""
 
@@ -786,7 +790,7 @@ msgid ""
 msgstr ""
 
 #: src/Ui/ProfileFieldsView.php:40 src/Ui/ProfileFieldsView.php:91
-#: src/Ui/ProfileShortcode.php:129
+#: src/Ui/ProfileShortcode.php:146
 msgid "Save"
 msgstr ""
 
@@ -867,57 +871,57 @@ msgstr ""
 msgid "Choices, one per line"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:41
+#: src/Ui/ProfileShortcode.php:43
 msgid "Please log in to edit your profile."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:45
+#: src/Ui/ProfileShortcode.php:47
 msgid "You are not allowed to edit your profile."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:51
+#: src/Ui/ProfileShortcode.php:53
 msgid "Account"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:58
+#: src/Ui/ProfileShortcode.php:60
 msgid "Shown to the other members."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:62
+#: src/Ui/ProfileShortcode.php:64
 msgid "Email address"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:69
+#: src/Ui/ProfileShortcode.php:71
 msgid "New password"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:72
+#: src/Ui/ProfileShortcode.php:74
 msgid "Leave empty to keep your password."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:76
+#: src/Ui/ProfileShortcode.php:78
 msgid "Repeat new password"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:83
+#: src/Ui/ProfileShortcode.php:85
 msgid "Current password"
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:86
+#: src/Ui/ProfileShortcode.php:88
 msgid "Only needed to change your email address or password."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:110
+#: src/Ui/ProfileShortcode.php:112
 msgid ""
 "Entering this information is voluntary. Only you, the organizers and the "
 "administrators can see it."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:124
+#: src/Ui/ProfileShortcode.php:126
 msgid "Emails that conductors and organizers write to you are sent either way."
 msgstr ""
 
-#: src/Ui/ProfileShortcode.php:142
+#: src/Ui/ProfileShortcode.php:159
 msgid "Privacy policy"
 msgstr ""
 

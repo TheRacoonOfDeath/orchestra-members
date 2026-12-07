@@ -40,6 +40,8 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   (orchestra-email 0.5 or later)
 - Members turn automatic emails (e.g. about changed parts) off in their profile (orchestra-email 0.10
   or later)
+- Other plugins add checkboxes to a section "Display" of the profile, e.g. "Show seasonal
+  decorations" of orchestra-decorations ([docs/api.md](docs/api.md#profile-settings))
 - Privacy (GDPR): the welcome email of new members says who added them and links to their profile
   and the privacy policy; profile data is deleted when a member is set inactive or loses the
   Orchestra role

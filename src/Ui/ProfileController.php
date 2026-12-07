@@ -13,6 +13,7 @@ use Orchestra\Members\Profile\AccountInput;
 use Orchestra\Members\Profile\ProfileFields;
 use Orchestra\Members\Profile\ProfileInput;
 use Orchestra\Members\Profile\ProfileRepository;
+use Orchestra\Members\Profile\ProfileSettings;
 use WP_User;
 
 /**
@@ -25,6 +26,7 @@ final class ProfileController
     public function __construct(
         private readonly ProfileRepository $profiles,
         private readonly ProfileFields $fields,
+        private readonly ProfileSettings $settings,
     ) {
     }
 
@@ -79,6 +81,7 @@ final class ProfileController
         if ($automatic !== null && MemberDirectory::orchestraRoles($user) !== []) {
             $this->profiles->setReceivesAutomaticEmails($user->ID, $automatic);
         }
+        $this->settings->save($user->ID, $post);
 
         Notices::success(\__('Your profile has been saved.', 'orchestra-members'));
         Redirect::back();

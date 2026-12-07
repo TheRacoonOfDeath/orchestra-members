@@ -78,6 +78,34 @@ holds only the active members whose status they may change. Hints for other user
 are ignored; one hint per member, so add to `$hints` instead of replacing it. Check your own
 capabilities before revealing data in a hint.
 
+## Profile settings
+
+Since 0.26, plugins can add checkboxes to the section **Display** of the user's profile
+(`[orchestra_profile]` and the wp-admin profile), e.g. orchestra-decorations' "Show seasonal
+decorations". orchestra-members renders and escapes them; the plugin stores the value itself
+(usually user meta, which then belongs in its exporter, eraser and `uninstall.php`).
+
+| Hook | Arguments | Returns / fired |
+|------|-----------|-----------------|
+| filter `orchestra_members_profile_settings` (`Profile\ProfileSettings::FILTER`) | `list<array> $settings, int $userId` | Add one entry per checkbox: `['id' => 'myplugin_option', 'label' => 'Do something', 'hint' => 'Optional explanation', 'value' => true]` (plain text, current value of the user) |
+| action `orchestra_members_profile_settings_saved` (`Profile\ProfileSettings::SAVED_ACTION`) | `int $userId, array<string, bool> $values` | After the profile was saved; setting ID => ticked, only for the settings that were on the form |
+
+IDs are `[a-z0-9_]`, at most 64 characters, and should start with the plugin's prefix; entries
+without a valid ID or a label, and repeated IDs, are ignored. The filter is applied for every user
+who may edit the profile (`orchestra_members_profile_edit`), also for administrators without an
+Orchestra role, and the action is fired only after that check, so the plugin needs no capability
+check of its own. Add to `$settings` instead of replacing it.
+
+```php
+add_filter('orchestra_members_profile_settings', function (array $settings, int $userId): array {
+    $settings[] = ['id' => 'myplugin_show', 'label' => __('Show it', 'myplugin'), 'value' => !get_user_meta($userId, 'myplugin_hidden', true)];
+    return $settings;
+}, 10, 2);
+add_action('orchestra_members_profile_settings_saved', function (int $userId, array $values): void {
+    if (isset($values['myplugin_show'])) { … }
+}, 10, 2);
+```
+
 ## Deleting accounts
 
 Since 0.24, organizers delete members without history directly (see
