@@ -120,7 +120,7 @@ final class MembersPage
     public function authorizeProfileView(): void
     {
         $memberId = self::requestedMemberId();
-        if ($memberId > 0 && !$this->view->canView($memberId)) {
+        if ($memberId > 0 && !$this->view->canView($memberId) && !$this->view->canViewContact($memberId)) {
             \wp_die(\esc_html__('You are not allowed to view this profile.', 'orchestra-members'), 403);
         }
     }

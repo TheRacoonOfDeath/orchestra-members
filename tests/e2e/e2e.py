@@ -314,8 +314,13 @@ check("Carl" in page and "Olga" not in page and 'name="orchestra_members_role"' 
       "conductors search the list by name, without status and role filters")
 _, page = conductor.get(MEMBERS + "&orchestra_members_q=organizer%40")
 check("Olga" not in page, "conductors cannot search email addresses they do not see")
+_, page = conductor.get(MEMBERS)
+check(f'orchestra_member={member2_id}' in page, "conductors open the contact details from the list")
 _, page = conductor.get(member_url(member2_id))
-check("not allowed to view this profile" in page, "conductors cannot view other profiles")
+check("member2@example.com" in page and "Only the contact details are shown" in page,
+      "conductors see the email address of a member")
+check(all(t not in page for t in ["Gluten-free", "Birth date", ">Role<", "Set inactive", "Write an email"]),
+      "conductors see nothing else of the profile")
 _, page = sub.get(MEMBERS)
 check("not allowed to see the members" in page, "users without an orchestra role cannot see the member list")
 _, page = Session().get(MEMBERS)
@@ -388,6 +393,9 @@ _, page = organizer.get(MEMBERS + "&orchestra_members_role=orchestra_conductor&o
 check("Carl" in page and "Olga" not in page and "Show all" in page, "organizers filter by role and search emails")
 _, page = conductor.get(MEMBERS)
 check("Olga" in page and "Mia" not in page, "conductors do not see inactive members")
+_, page = conductor.get(member_url(member_id))
+check("not allowed to view this profile" in page and "member@example.com" not in page,
+      "conductors cannot open the contact details of inactive members")
 _, page = admin.get(f"/wp-admin/user-edit.php?user_id={member_id}")
 check("is deleted. It can be entered again" in page and "disabled" in page,
       "the profile of an inactive member cannot be filled in")

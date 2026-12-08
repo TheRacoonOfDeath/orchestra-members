@@ -48,6 +48,22 @@ final class MembersView
     }
 
     /**
+     * Whether the current user may see the member's contact details (name and email address). Only
+     * of active members, like the list and the email groups of those without the full profile.
+     */
+    public function canViewContact(int $memberId): bool
+    {
+        $member = $this->directory->member($memberId);
+
+        return $member !== null && self::seesContact($member);
+    }
+
+    private static function seesContact(Member $member): bool
+    {
+        return $member->active && \current_user_can(Capabilities::CONTACT_READ);
+    }
+
+    /**
      * @param Closure(?int $memberId): string $url The list (null) or a member's profile
      * @param string|null $fieldsUrl The profile fields, linked for those who may change them
      * @param string|null $newUrl The form for adding a member, linked for those who may add members
@@ -73,15 +89,13 @@ final class MembersView
         $rows = [];
         foreach ($members as $member) {
             $name = \esc_html($member->displayName);
-            if (\current_user_can(Capabilities::PROFILE_READ, $member->id)) {
+            if (\current_user_can(Capabilities::PROFILE_READ, $member->id) || self::seesContact($member)) {
                 $name = '<a href="' . \esc_url($url($member->id)) . '">' . $name . '</a>';
             }
             $row = ['<strong class="orchestra-compact-title">' . $name . '</strong>'];
             if ($privileged) {
                 // Long addresses end with "…" instead of running out of the row; the title shows all.
-                $row[] = '<a class="orchestra-ellipsis orchestra-compact-line" href="mailto:'
-                    . \esc_attr($member->email) . '" title="' . \esc_attr($member->email) . '">'
-                    . \esc_html($member->email) . '</a>';
+                $row[] = self::emailLink($member->email, 'orchestra-ellipsis orchestra-compact-line');
                 $row[] = '<span class="orchestra-compact-meta">' . \esc_html(self::roleNames($member)) . '</span>';
                 $row[] = self::statusBadge($member->active)
                     . (isset($hints[$member->id]) ? ' ' . self::statusHint($hints[$member->id]) : '')
@@ -230,14 +244,15 @@ final class MembersView
     {
         $member = $this->directory->member($memberId);
         $profile = $this->profiles->find($memberId);
+        if ($member !== null && !$this->canView($memberId) && self::seesContact($member)) {
+            return self::contact($member, $url(null));
+        }
         if ($member === null || $profile === null || !$this->canView($memberId)) {
             return Html::empty(\__('You are not allowed to view this profile.', 'orchestra-members'));
         }
 
-        $email = '<a href="mailto:' . \esc_attr($member->email) . '">' . \esc_html($member->email) . '</a>';
-
         $details = [
-            [\__('Email', 'orchestra-members'), $email],
+            [\__('Email', 'orchestra-members'), self::emailLink($member->email)],
             [\__('Role', 'orchestra-members'), \esc_html(self::roleNames($member))],
             [\__('Birth date', 'orchestra-members'), ProfileFieldControl::birthDateValue($profile->birthDate)],
         ];
@@ -274,6 +289,28 @@ final class MembersView
         }
 
         return $html . $this->deletionCard($memberId, $url(null));
+    }
+
+    /**
+     * A member's contact details for those who may not read the profile (conductors).
+     */
+    private static function contact(Member $member, string $listUrl): string
+    {
+        return '<p class="orchestra-back"><a href="' . \esc_url($listUrl) . '">&larr; '
+            . \esc_html__('All members', 'orchestra-members') . '</a></p>'
+            . '<div class="orchestra-card"><h2 class="orchestra-card__title">' . \esc_html($member->displayName)
+            . '</h2>' . Html::details([[\__('Email', 'orchestra-members'), self::emailLink($member->email)]])
+            . '<p class="orchestra-muted">' . \esc_html__('Only the contact details are shown.', 'orchestra-members')
+            . '</p></div>';
+    }
+
+    /**
+     * A mailto link; long addresses can end with "…" (class), the title shows them in full.
+     */
+    private static function emailLink(string $email, string $class = ''): string
+    {
+        return '<a' . ($class === '' ? '' : ' class="' . \esc_attr($class) . '"') . ' href="mailto:'
+            . \esc_attr($email) . '" title="' . \esc_attr($email) . '">' . \esc_html($email) . '</a>';
     }
 
     /**

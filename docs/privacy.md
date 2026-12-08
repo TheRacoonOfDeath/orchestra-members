@@ -14,8 +14,9 @@ orchestra needs.
 
 - Visible only to the member, organizers and administrators. Members have no member list; they
   see the names of others in projects. Conductors see the member list with names only; they can
-  also see the email addresses of the groups they may email (orchestra-email). Organizers also see
-  email addresses, roles and the status.
+  also see the email addresses of the groups they may email (orchestra-email) and, since 0.27, a
+  single active member's email address by opening them from the list (contact details only, no
+  profile values). Organizers also see email addresses, roles and the status.
 - Optional: the profile page says that entering them is voluntary and who sees them, and links to
   the privacy policy. Entering them is the consent; deleting them withdraws it.
 - Editable by the member, and by administrators on user-edit.php.

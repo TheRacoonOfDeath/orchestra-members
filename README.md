@@ -14,7 +14,8 @@ Part of the Orchestra plugin suite. Requires the [orchestra-core](https://github
   list (optionally with "Other" and a free-text answer of up to 100 characters). New installations
   start without fields
 - `[orchestra_members]` (and **Members** in wp-admin): names of all members for conductors and
-  organizers; emails, roles, status, profiles and status changes for organizers. Members do not
+  organizers; conductors open a member to see their email address (contact details only); emails,
+  roles, status, profiles and status changes for organizers. Members do not
   see the list; they see who takes part on each project's page. The list can be searched by name
   (organizers also by email address) and filtered by status and role
 - Active / inactive status, changed by organizers. With

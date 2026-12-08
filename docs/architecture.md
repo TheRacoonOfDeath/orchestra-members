@@ -83,6 +83,12 @@ The member list is for conductors and organizers. Members do not see it (since 0
 capabilities below): they see who takes part in a project on the project's page in
 orchestra-projects, and their own profile under "My profile".
 
+Since 0.27, conductors open a member from the list too, but see only the contact details: the
+name and the email address (`orchestra_members_contact_read`), and only of active members, like
+the list they see. Role, status, birth date and profile fields stay with organizers and
+administrators (`orchestra_members_profile_read`, which orchestra-projects also checks before
+exporting profiles). The list itself stays names only for conductors.
+
 On phones the list is compact (orchestra-core 0.15): the name, then the email address (cut with
 "…" if it is too long, the full address as its title), then role and status.
 
@@ -137,6 +143,7 @@ See the catalogue in orchestra-core's `docs/capabilities.md`.
 |-----------|:------:|:---------:|:---------:|
 | `orchestra_members_directory_read` | | ✓ | ✓ |
 | `orchestra_members_profile_read` *meta* | own | own | own + others |
+| `orchestra_members_contact_read` (since 0.27) | | ✓ | ✓ |
 | `orchestra_members_profile_edit` *meta* | own | own | own |
 | `orchestra_members_status_edit` | | | ✓ |
 | `orchestra_members_member_create` | | ✓ | ✓ |

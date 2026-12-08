@@ -177,8 +177,8 @@ final class PersonalData
                     'orchestra-members'
                 ),
                 \__(
-                    'Members see the names of the others. Conductors and organizers see the list of members;'
-                        . ' organizers also see their email addresses, roles and whether they are active.',
+                    'Members see the names of the others. Conductors and organizers see the list of members and'
+                        . ' their email addresses; organizers also see their roles and whether they are active.',
                     'orchestra-members'
                 ),
             ],

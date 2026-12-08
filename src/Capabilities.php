@@ -24,6 +24,12 @@ final class Capabilities
     public const PROFILE_READ_OWN = 'orchestra_members_profile_read_own';
     public const PROFILE_READ_OTHERS = 'orchestra_members_profile_read_others';
 
+    /**
+     * See the contact details (name and email address) of active members, without the rest of
+     * their profile. Conductors need it to write to someone, e.g. about their part.
+     */
+    public const CONTACT_READ = 'orchestra_members_contact_read';
+
     /** Meta capability, checked with a user ID: edit a member's profile. */
     public const PROFILE_EDIT = 'orchestra_members_profile_edit';
     public const PROFILE_EDIT_OWN = 'orchestra_members_profile_edit_own';
@@ -64,6 +70,7 @@ final class Capabilities
             ->register(self::DIRECTORY_READ, [Roles::CONDUCTOR, Roles::ORGANIZER])
             ->register(self::PROFILE_READ_OWN, $everyone)
             ->register(self::PROFILE_READ_OTHERS, [Roles::ORGANIZER])
+            ->register(self::CONTACT_READ, [Roles::CONDUCTOR, Roles::ORGANIZER])
             ->register(self::PROFILE_EDIT_OWN, $everyone)
             ->register(self::PROFILE_EDIT_OTHERS)
             ->register(self::STATUS_EDIT, [Roles::ORGANIZER])

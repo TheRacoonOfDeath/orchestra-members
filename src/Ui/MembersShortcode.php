@@ -10,9 +10,9 @@ use Orchestra\Members\Capabilities;
 
 /**
  * `[orchestra_members]`: the member list, and for organizers the profiles and status changes
- * (`?orchestra_member=ID`). Conductors, organizers and administrators add members here
- * (`?orchestra_members_view=new`); administrators also choose the profile fields
- * (`?orchestra_members_view=fields`).
+ * (`?orchestra_member=ID`; conductors see only the contact details there). Conductors, organizers
+ * and administrators add members here (`?orchestra_members_view=new`); administrators also choose
+ * the profile fields (`?orchestra_members_view=fields`).
  */
 final class MembersShortcode
 {

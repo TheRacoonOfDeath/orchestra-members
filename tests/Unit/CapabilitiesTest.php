@@ -22,6 +22,7 @@ final class CapabilitiesTest extends TestCase
         $this->assertSame([Capabilities::PROFILE_EDIT_OWN, Capabilities::PROFILE_READ_OWN], $byRole[Roles::MEMBER]);
         $this->assertSame($byRole[Roles::MEMBER], $byRole[Roles::LIBRARIAN]);
         $this->assertSame([
+            Capabilities::CONTACT_READ,
             Capabilities::DIRECTORY_READ,
             Capabilities::EMAIL_SEND,
             Capabilities::MEMBER_CREATE,
@@ -29,6 +30,7 @@ final class CapabilitiesTest extends TestCase
             Capabilities::PROFILE_READ_OWN,
         ], $byRole[Roles::CONDUCTOR]);
         $this->assertSame([
+            Capabilities::CONTACT_READ,
             Capabilities::DIRECTORY_READ,
             Capabilities::EMAIL_MEMBER,
             Capabilities::EMAIL_SEND,
