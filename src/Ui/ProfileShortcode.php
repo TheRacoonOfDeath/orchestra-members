@@ -114,7 +114,7 @@ final class ProfileShortcode
             ) . self::privacyPolicyLink() . '</p></fieldset>';
         }
 
-        if (MemberEmailGroups::automaticAvailable() && MemberDirectory::orchestraRoles($user) !== []) {
+        if (MemberEmailGroups::available() && MemberDirectory::orchestraRoles($user) !== []) {
             $html .= '<fieldset class="orchestra-fieldset orchestra-stack"><legend>'
                 . \esc_html__('Emails', 'orchestra-members') . '</legend>'
                 . Form::hidden(MemberEmailGroups::FIELD_AUTOMATIC_SHOWN, '1')

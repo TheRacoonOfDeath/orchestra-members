@@ -143,7 +143,7 @@ final class ProfileSection
         }
         echo '</td></tr>';
 
-        if (MemberEmailGroups::automaticAvailable()) {
+        if (MemberEmailGroups::available()) {
             $canEdit = \current_user_can(Capabilities::PROFILE_EDIT, $user->ID);
             echo '<tr><th>' . \esc_html__('Emails', 'orchestra-members') . '</th><td>'
                 . ($canEdit

@@ -195,7 +195,8 @@ they also fix their mistakes, but they cannot delete history (`Deletion\MemberDe
 
 ## Email groups
 
-When orchestra-email is active, orchestra-members registers these groups for it, listed under
+When orchestra-email 0.14 or later is active and running (`Dependencies::supports()` of
+orchestra-core 0.24, `Plugin::SUPPORTS`), orchestra-members registers these groups for it, listed under
 "Orchestra". Emailing them requires `orchestra_members_email_send`.
 
 With orchestra-email 0.5 there is also an unlisted group per member (`orchestra_members_member_{id}`,

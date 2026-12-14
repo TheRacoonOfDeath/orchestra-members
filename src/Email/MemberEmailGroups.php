@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Orchestra\Members\Email;
 
 use Orchestra\Core\Authorization\Roles;
+use Orchestra\Core\Dependencies;
 use Orchestra\Email\EmailGroupRegistry;
 use Orchestra\Email\EmailService;
 use Orchestra\Email\Plugin as EmailPlugin;
 use Orchestra\Email\RecipientGroup;
 use Orchestra\Members\Capabilities;
 use Orchestra\Members\MemberDirectory;
+use Orchestra\Members\Plugin;
 use Orchestra\Members\Profile\ProfileRepository;
 
 /**
@@ -42,18 +44,17 @@ final class MemberEmailGroups
     {
         \add_action(EmailService::REGISTER_GROUPS_ACTION, [$this, 'registerGroups']);
         \add_filter(EmailService::RECIPIENTS_FILTER, [$this, 'removeInactive']);
-        if (self::automaticAvailable()) {
-            \add_filter(EmailService::AUTOMATIC_RECIPIENTS_FILTER, [$this, 'removeOptedOut']);
-        }
+        \add_filter(EmailService::AUTOMATIC_RECIPIENTS_FILTER, [$this, 'removeOptedOut']);
     }
 
     /**
-     * Whether orchestra-email sends automatic emails (since 0.10), so members can turn them off.
+     * Whether orchestra-email is active, recent enough and running (orchestra-core's dependency
+     * check, {@see Plugin::SUPPORTS}): then members get email groups, organizers can write to single
+     * members, and members can turn off automatic emails.
      */
-    public static function automaticAvailable(): bool
+    public static function available(): bool
     {
-        return \class_exists(EmailPlugin::class) && EmailPlugin::running()
-            && \defined(EmailService::class . '::AUTOMATIC_RECIPIENTS_FILTER');
+        return Dependencies::supports(Plugin::class, EmailPlugin::class);
     }
 
     /**
@@ -136,15 +137,6 @@ final class MemberEmailGroups
     public static function memberGroupId(int $userId): string
     {
         return self::MEMBER_PREFIX . $userId;
-    }
-
-    /**
-     * Whether organizers can write to single members: orchestra-email 0.5 runs.
-     */
-    public static function singleMemberAvailable(): bool
-    {
-        return \class_exists(EmailPlugin::class) && EmailPlugin::running()
-            && \property_exists(RecipientGroup::class, 'listed');
     }
 
     /**

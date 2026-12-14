@@ -477,7 +477,9 @@ check(sorted(m["to"] for m in sent) == ["conductor@example.com", "member2@exampl
 first = sent[0]
 own = next(m for m in sent if m["to"] == "organizer@example.com")
 others = [m for m in sent if m["to"] != "organizer@example.com"]
-check(first["subject"] == "Rehearsal" and all("Hello all,<br />\nsee you on Monday." in m["message"] for m in sent)
+# WordPress 7.2's wp_kses() writes <br> instead of <br />.
+check(first["subject"] == "Rehearsal"
+      and all(re.search(r"Hello all,<br ?/?>\nsee you on Monday\.", m["message"]) for m in sent)
       and "Sent by Olga" in own["message"] and "Orchestra: Everyone" in own["message"],
       "the sender's copy contains the message and who sent it to which group")
 check(all("Sent by" not in m["message"] and "Orchestra: Everyone" not in m["message"] for m in others),

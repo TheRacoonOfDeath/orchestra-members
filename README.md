@@ -59,7 +59,7 @@ have an account.
 
 ## Installation
 
-1. Install and activate orchestra-core 0.23 or later.
+1. Install and activate orchestra-core 0.24 or later (and, for the email features, orchestra-email 0.14 or later).
 2. Upload `orchestra-members-{VERSION}.zip` under **Plugins → Add New → Upload Plugin** and activate it.
 
 3. Create the Orchestra pages (**Create Orchestra pages** in wp-admin), or put the shortcodes on pages.

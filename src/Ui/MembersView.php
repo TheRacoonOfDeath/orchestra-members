@@ -273,7 +273,7 @@ final class MembersView
         } elseif (
             $profile->active
             && \current_user_can(Capabilities::EMAIL_MEMBER)
-            && MemberEmailGroups::singleMemberAvailable()
+            && MemberEmailGroups::available()
         ) {
             $composeUrl = EmailPlugin::instance()->email()->composeUrl([MemberEmailGroups::memberGroupId($memberId)]);
             $html .= '<div class="orchestra-card__actions">'

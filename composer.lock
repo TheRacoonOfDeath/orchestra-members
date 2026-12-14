@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cf05d1fb22aedc2afebb56593317d714",
+    "content-hash": "cbddf32dae1cf26a3413484dcdc82379",
     "packages": [
         {
             "name": "yahnis-elsts/plugin-update-checker",
@@ -400,16 +400,16 @@
         },
         {
             "name": "orchestra/core",
-            "version": "v0.23.0",
+            "version": "v0.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TheRacoonOfDeath/orchestra-core.git",
-                "reference": "0e0f1cd9f98bb5a76160d76d28b1da4215e79559"
+                "reference": "61f57f6e2259ef1fb75fc64d809776711d1b0756"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-core/zipball/0e0f1cd9f98bb5a76160d76d28b1da4215e79559",
-                "reference": "0e0f1cd9f98bb5a76160d76d28b1da4215e79559",
+                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-core/zipball/61f57f6e2259ef1fb75fc64d809776711d1b0756",
+                "reference": "61f57f6e2259ef1fb75fc64d809776711d1b0756",
                 "shasum": ""
             },
             "require": {
@@ -458,23 +458,23 @@
             ],
             "description": "Core plugin providing shared infrastructure for the Orchestra plugin suite.",
             "support": {
-                "source": "https://github.com/TheRacoonOfDeath/orchestra-core/tree/v0.23.0",
+                "source": "https://github.com/TheRacoonOfDeath/orchestra-core/tree/v0.24.0",
                 "issues": "https://github.com/TheRacoonOfDeath/orchestra-core/issues"
             },
-            "time": "2026-12-07T15:13:21+00:00"
+            "time": "2026-12-14T22:06:35+00:00"
         },
         {
             "name": "orchestra/email",
-            "version": "v0.10.0",
+            "version": "v0.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TheRacoonOfDeath/orchestra-email.git",
-                "reference": "d6c1c3cbfda9344c0f3858898d69dd91dcab6975"
+                "reference": "14117b474e90065df8e4714b162b8a93701bfa52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-email/zipball/d6c1c3cbfda9344c0f3858898d69dd91dcab6975",
-                "reference": "d6c1c3cbfda9344c0f3858898d69dd91dcab6975",
+                "url": "https://api.github.com/repos/TheRacoonOfDeath/orchestra-email/zipball/14117b474e90065df8e4714b162b8a93701bfa52",
+                "reference": "14117b474e90065df8e4714b162b8a93701bfa52",
                 "shasum": ""
             },
             "require": {
@@ -482,7 +482,7 @@
                 "yahnis-elsts/plugin-update-checker": "^5.7"
             },
             "require-dev": {
-                "orchestra/core": "^0.13",
+                "orchestra/core": "^0.24",
                 "phpstan/phpstan": "^2.2",
                 "phpunit/phpunit": "^12.0",
                 "squizlabs/php_codesniffer": "^3.13",
@@ -519,14 +519,14 @@
                 ]
             },
             "license": [
-                "MIT"
+                "GPL-2.0-or-later"
             ],
             "description": "Emails to members, sections and project participants for the Orchestra plugin suite.",
             "support": {
-                "source": "https://github.com/TheRacoonOfDeath/orchestra-email/tree/v0.10.0",
+                "source": "https://github.com/TheRacoonOfDeath/orchestra-email/tree/v0.14.0",
                 "issues": "https://github.com/TheRacoonOfDeath/orchestra-email/issues"
             },
-            "time": "2026-11-05T20:11:37+00:00"
+            "time": "2026-12-14T22:08:01+00:00"
         },
         {
             "name": "phar-io/manifest",

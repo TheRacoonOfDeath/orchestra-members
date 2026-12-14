@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: orchestra-members\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 12:19+0100\n"
+"POT-Creation-Date: 2026-12-14 22:54+0100\n"
 "PO-Revision-Date: 2026-10-16 00:00+0000\n"
 "Last-Translator: Julian Nickerl\n"
 "Language-Team: German\n"
@@ -56,8 +56,8 @@ msgid "Please choose a role."
 msgstr "Bitte wähle eine Rolle."
 
 #: src/Admin/MembersPage.php:50 src/Admin/MembersPage.php:51
-#: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:123
-#: src/Plugin.php:198
+#: src/Admin/MembersPage.php:137 src/Email/MemberEmailGroups.php:124
+#: src/Plugin.php:201
 msgid "Members"
 msgstr "Mitglieder"
 
@@ -79,7 +79,7 @@ msgstr "Profilfelder"
 msgid "You are not allowed to view this profile."
 msgstr "Du darfst dieses Profil nicht ansehen."
 
-#: src/Admin/ProfileSection.php:72 src/Email/MemberEmailGroups.php:93
+#: src/Admin/ProfileSection.php:72 src/Email/MemberEmailGroups.php:94
 #: src/Ui/ProfileShortcode.php:95
 msgid "Orchestra"
 msgstr "Orchester"
@@ -250,40 +250,40 @@ msgstr "Der Link zur Seite des Mitglieds"
 msgid "none"
 msgstr "keiner"
 
-#: src/Email/MemberEmailGroups.php:95
+#: src/Email/MemberEmailGroups.php:96
 msgid "Everyone"
 msgstr "Alle"
 
-#: src/Email/MemberEmailGroups.php:97 src/Ui/MembersShortcode.php:81
+#: src/Email/MemberEmailGroups.php:98 src/Ui/MembersShortcode.php:81
 #: src/Ui/MembersShortcode.php:95 src/Ui/MembersView.php:264
 #: src/Ui/MembersView.php:300
 msgid "All members"
 msgstr "Alle Mitglieder"
 
-#: src/Email/MemberEmailGroups.php:98
+#: src/Email/MemberEmailGroups.php:99
 msgid "All conductors"
 msgstr "Alle Dirigenten"
 
-#: src/Email/MemberEmailGroups.php:99
+#: src/Email/MemberEmailGroups.php:100
 msgid "All organizers"
 msgstr "Alle Organisatoren"
 
-#: src/Plugin.php:199
+#: src/Plugin.php:202
 msgid "Who plays in the orchestra."
 msgstr "Wer im Orchester spielt."
 
-#: src/Plugin.php:205
+#: src/Plugin.php:208
 msgid "My profile"
 msgstr "Mein Profil"
 
-#: src/Plugin.php:206
+#: src/Plugin.php:209
 msgid "Your name, email address, password and orchestra details."
 msgstr ""
 "Dein Name, deine E-Mail-Adresse, dein Passwort und deine Orchesterangaben."
 
-#: src/Plugin.php:218
-msgid "Orchestra Members requires Orchestra Core 0.17 or later to be active."
-msgstr "Orchestra Members benötigt ein aktives Orchestra Core ab Version 0.17."
+#: src/Plugin.php:221
+msgid "Orchestra Members requires Orchestra Core 0.24 or later to be active."
+msgstr "Orchestra Members braucht Orchestra Core 0.24 oder neuer, und es muss aktiviert sein."
 
 #: src/Privacy/PersonalData.php:45 src/Privacy/PersonalData.php:60
 #: src/Privacy/PersonalData.php:105
@@ -1085,6 +1085,11 @@ msgstr "Das Mitglied ist inaktiv. Seine sensiblen Profildaten wurden gelöscht."
 
 #~ msgid "Only for choice lists: one choice per line"
 #~ msgstr "Nur für Auswahllisten: eine Auswahlmöglichkeit pro Zeile"
+
+#~ msgid ""
+#~ "Orchestra Members requires Orchestra Core 0.17 or later to be active."
+#~ msgstr ""
+#~ "Orchestra Members benötigt ein aktives Orchestra Core ab Version 0.17."
 
 #~ msgid "Orchestra Members requires Orchestra Core 0.4 or later to be active."
 #~ msgstr ""
